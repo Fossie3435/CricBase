@@ -9,6 +9,7 @@ public class Player {
     private String nickname;
     private String uniqueName;
     private String cricInfoId;
+	private String scorecardName;
     
     public Player() {
         
@@ -77,4 +78,10 @@ public class Player {
     public void setNickname(String nickname) {
         this.nickname = nickname;
     }
+	public String getScorecardName() {
+		return scorecardName;
+	}
+	public void setScorecardName(String scorecardName) {
+		this.scorecardName = scorecardName;
+	}
 }

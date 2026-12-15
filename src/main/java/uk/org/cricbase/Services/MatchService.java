@@ -20,6 +20,7 @@ import uk.org.cricbase.DTOs.AbandonedMatchCreateRequest;
 import uk.org.cricbase.DTOs.DetailedMatchSummary;
 import uk.org.cricbase.DTOs.MatchSummary;
 import uk.org.cricbase.DTOs.MissingMatch;
+import uk.org.cricbase.DTOs.TeamSummary;
 import uk.org.cricbase.DTOs.TournamentEditionSummary;
 import uk.org.cricbase.Mappers.MatchMapper;
 import uk.org.cricbase.Models.BattingPerformance;
@@ -151,6 +152,7 @@ public class MatchService {
     public Optional<DetailedMatchSummary> getMatchById(Long id) {
         DetailedMatchSummary match = matchMapper.findDetailedMatchSummaryById(id);
         if(match != null) {
+			TeamSummary.findUniqueNames(match.getTeams());
             return Optional.of(match);
         } else {
             return Optional.empty();

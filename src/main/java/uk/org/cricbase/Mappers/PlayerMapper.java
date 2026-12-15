@@ -30,7 +30,8 @@ public interface PlayerMapper {
         @Result(property = "name", column = "name"),
         @Result(property = "uniqueName", column = "unique_name"),
 		@Result(property = "nickname", column = "nickname"),
-        @Result(property = "cricInfoId", column = "cricinfo_id")
+        @Result(property = "cricInfoId", column = "cricinfo_id"),
+		@Result(property = "scorecardName", column = "scorecard_name")
     })
     Player findById(String id);
     
@@ -76,6 +77,12 @@ public interface PlayerMapper {
 		SELECT DISTINCT players.* FROM players_teams JOIN players ON players_teams.player_id = players.id WHERE players.nickname IS NULL LIMIT 50
 	""")
     List<Player> findActivePlayersWithoutNickname();
+
+	@ResultMap("playerResult")
+	@Select("""
+		SELECT DISTINCT players.* FROM players_teams JOIN players ON players_teams.player_id = players.id WHERE players.nickname IS NULL LIMIT 50
+	""")
+	List<Player> findActivePlayersWithoutScorecardNames();
 	
 	@Update("""
 		UPDATE players
