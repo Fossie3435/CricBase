@@ -9,7 +9,7 @@ function TeamSummaryComponent({team}: TeamSummaryProps) {
 		<div className="TeamSummary">
 			<h3>{team.name}</h3>
 			{team.players.map((player) => (
-				<h4>{player.nickname}</h4>
+				<h4><a className="playerLink" href={"/players/" + player.id}>{player.nickname}</a></h4>
 			))}
 		</div>
 	)
