@@ -38,9 +38,8 @@ function InningSummary({inning, teams } : InningSummaryProps) {
 				</tr>
 				{inning.battingScorecard.map((bp) => (
 					<tr>
-						<td className="batterName">{ <a className="playerLink" href={'/players/' + bp.batterId}> {getPlayerOnTeam(battingTeam, bp.batterId).nickname}</a>}</td>
-
-						<td>{ getWicketString(bowlingTeam, bp.wicket) }</td>
+						<td className={bp.dismissed ? "outBatterName": "notOutBatterName"}>{<a className="playerLink" href={'/players/' + bp.batterId}>{getPlayerOnTeam(battingTeam, bp.batterId).nickname}</a>}</td>
+						<td>{getWicketString(bowlingTeam, bp.wicket) }</td>
 						<td>{bp.runs}</td>
 						<td>{bp.ballsFaced}</td>
 						<td>{bp.fours}</td>
