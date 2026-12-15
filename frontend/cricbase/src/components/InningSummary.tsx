@@ -54,7 +54,7 @@ function InningSummary({inning, teams } : InningSummaryProps) {
 					<td><strong>Fall of Wickets</strong></td>
 					<td colSpan={5}>
 						{inning.fallOfWickets.map((fallOfWicket) => (
-							`${fallOfWicket.wicket}-${fallOfWicket.total} (${getPlayerOnTeam(battingTeam, fallOfWicket.batterId).nickname}, ${fallOfWicket.delivery})`
+							`${fallOfWicket.wicket}-${fallOfWicket.total} (${getPlayerOnTeam(battingTeam, fallOfWicket.batterId).scorecardName}, ${fallOfWicket.delivery})`
 						)).join(", ")}
 					</td>
 				</tr>
