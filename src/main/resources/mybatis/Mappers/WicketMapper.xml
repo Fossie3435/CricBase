@@ -4,9 +4,9 @@
     PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="uk.org.cricbase.Mappers.WicketMapper">
+<mapper namespace="uk.org.cricbase.Match.WicketMapper">
     <resultMap id="wicketSummary"
-               type="uk.org.cricbase.DTOs.WicketSummary">
+               type="uk.org.cricbase.Match.DTO.WicketSummary">
 
         <result property="dismissalType"
                 column="dismissal_type"/>
@@ -18,7 +18,7 @@
                 column="batter_id"/>
 
         <collection property="fielders"
-                    ofType="uk.org.cricbase.DTOs.FielderDto">
+                    ofType="uk.org.cricbase.Match.DTO.FielderDto">
 
             <result property="fielder"
                     column="fielder_id"/>
