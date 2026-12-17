@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom"
-import { Player } from "../types/Player";
+import { getBattingRole, getBowlingHandedness, getPlayerBowlingStyle, getPlayerHandedness, getRole, Player } from "../types/Player";
 import  PlayerStatsBlock  from "../components/PlayerStatsBlock";
 import { useState, useEffect } from "react";
 
@@ -30,6 +30,9 @@ function PlayerPage() {
 		<div className="playerPage">
 			<h1>{player.nickname}</h1>
 			<h3><i>{player.name}</i></h3>
+			<h3>{getRole(player)}</h3>
+			<h3>{getPlayerHandedness(player)}</h3>
+			<h3>{getPlayerBowlingStyle(player)}</h3>
 			<PlayerStatsBlock id={id}/>
 		</div>
 	)

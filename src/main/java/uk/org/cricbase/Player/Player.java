@@ -1,5 +1,10 @@
 package uk.org.cricbase.Player;
 
+import uk.org.cricbase.Player.Enums.BattingRole;
+import uk.org.cricbase.Player.Enums.BowlingStyle;
+import uk.org.cricbase.Player.Enums.Handedness;
+import uk.org.cricbase.Player.Enums.PlayerRole;
+
 /**
  *
  */
@@ -10,6 +15,11 @@ public class Player {
     private String uniqueName;
     private String cricInfoId;
 	private String scorecardName;
+	private Handedness battingHandedness;
+	private Handedness bowlingHandedness;
+	private BattingRole battingRole;
+	private BowlingStyle bowlingStyle;
+	private PlayerRole role;
     
     public Player() {
         
@@ -83,5 +93,35 @@ public class Player {
 	}
 	public void setScorecardName(String scorecardName) {
 		this.scorecardName = scorecardName;
+	}
+	public Handedness getBattingHandedness() {
+		return battingHandedness;
+	}
+	public void setBattingHandedness(Handedness battingHandedness) {
+		this.battingHandedness = battingHandedness;
+	}
+	public Handedness getBowlingHandedness() {
+		return bowlingHandedness;
+	}
+	public void setBowlingHandedness(Handedness bowlingHandedness) {
+		this.bowlingHandedness = bowlingHandedness;
+	}
+	public BattingRole getBattingRole() {
+		return battingRole;
+	}
+	public void setBattingRole(BattingRole battingRole) {
+		this.battingRole = battingRole;
+	}
+	public BowlingStyle getBowlingStyle() {
+		return bowlingStyle;
+	}
+	public void setBowlingStyle(BowlingStyle bowlingStyle) {
+		this.bowlingStyle = bowlingStyle;
+	}
+	public PlayerRole getRole() {
+		return role;
+	}
+	public void setRole(PlayerRole role) {
+		this.role = role;
 	}
 }

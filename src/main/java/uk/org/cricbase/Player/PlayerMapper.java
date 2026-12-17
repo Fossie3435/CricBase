@@ -22,7 +22,12 @@ public interface PlayerMapper {
         @Result(property = "uniqueName", column = "unique_name"),
 		@Result(property = "nickname", column = "nickname"),
         @Result(property = "cricInfoId", column = "cricinfo_id"),
-		@Result(property = "scorecardName", column = "scorecard_name")
+		@Result(property = "scorecardName", column = "scorecard_name"),
+		@Result(property = "battingHandedness", column = "batting_handedness"),
+		@Result(property = "bowlingHandedness", column = "bowling_handedness"),
+		@Result(property = "bowlingStyle", column = "bowling_style"),
+		@Result(property = "battingRole", column = "batting_role"),
+		@Result(property = "role", column = "role"),
     })
     Player findById(String id);
     
