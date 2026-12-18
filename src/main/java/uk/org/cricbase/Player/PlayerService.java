@@ -51,6 +51,18 @@ public class PlayerService {
 		return this.playerMapper.findPlayersByTournamentEdition(tournamentEditionId);
     }
 
+
+	public void updateBattingRoles() {
+		List<String> players = this.playerMapper.findActivePlayerIds();
+		for (String player: players) {
+			updateBattingRole(player);
+		}
+	}
+
+	public void updateBattingRole(String playerId) {
+		this.playerMapper.updateBattingRole(playerId);
+	}
+
     
     
         

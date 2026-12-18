@@ -45,6 +45,12 @@ public class PlayerController {
 		}
 		playerService.updateNickname(player);
 	}
+
+	@GetMapping("/updatebattingroles")
+	public ResponseEntity<Void> updateBattingRoles() {
+		this.playerService.updateBattingRoles();
+		return ResponseEntity.ok().build();
+	}
     
     @PatchMapping("/")
     public ResponseEntity<Player> updatePlayer(@RequestBody Player player) {

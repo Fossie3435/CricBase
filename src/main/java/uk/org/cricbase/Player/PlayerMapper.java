@@ -109,4 +109,33 @@ public interface PlayerMapper {
 	""")
     List<Player> findPlayersOnRoster(@Param("rId") long rosterId);
 
+	@Update("""
+		WITH batting_freq AS (
+			SELECT 
+				COUNT(CASE WHEN batting_position < 3 THEN 1 END) AS top, 
+				COUNT(CASE WHEN batting_position > 3 AND batting_position < 8 THEN 1 END) AS mid, 
+				COUNT(CASE WHEN batting_position > 7 THEN 1 END) AS low 
+			FROM batting_performances 
+			WHERE batter_id = #{pId} 
+		) 
+		UPDATE players 
+		SET batting_role = CASE 
+			WHEN top >= mid AND top >= low THEN 'TOP' 
+			WHEN mid > top AND mid >= low THEN 'MIDDLE' 
+			WHEN low > mid AND low > top THEN 'LOWER' 
+			END::batting_role
+ 		FROM batting_freq 
+		WHERE id = #{pId}
+	""")
+    void updateBattingRole(@Param("pId") String playerId);
+	
+	@Select("""
+		SELECT 
+			DISTINCT p.id
+		FROM players_teams pt
+		RIGHT JOIN players p 
+		ON pt.player_Id = p.id 
+	""")
+    List<String> findActivePlayerIds();
+
 }
