@@ -2,6 +2,7 @@ package uk.org.cricbase.Match;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.ObjectOutputStream.PutField;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,6 +10,7 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -90,14 +92,26 @@ public class MatchService {
     
     public void addNewMatch(File newMatch, TournamentService tournamentService) {
         Match match = openNewMatchFromJson(newMatch, tournamentService);
-		if(match.getTournament() == null
-			|| match.getTeamOne().getRoster() == null
-			|| match.getTeamTwo().getRoster() == null
-		) {
-			System.out.println("Import failed!");
-			return;
+		if(tournamentService != null) {
+			if (match.getTournament() != null) {
+				System.out.println("Import Failed! No tournament attached when expected!");
+				return;
+			}
+			if(match.getTeamOne().getRoster() == null) {
+				System.out.println("Import Failed! Roster for team one [" + match.getTeamTwo().getName() + "]is not attached");
+				return;
+			}
+			if (match.getTeamTwo().getRoster() == null) {
+				System.out.println("Import Failed! Roster for team two [" +  match.getTeamTwo().getName() + "[is not attached");
+				return;
+			}
 		}
+		insertMatch(match);
+	}
 
+	
+	@Transactional
+	public boolean insertMatch(Match match) {
         matchMapper.insertMatch(match);
 
         Team teamOne = match.getTeamOne();
@@ -141,6 +155,7 @@ public class MatchService {
                 }
             }
         }
+		return true;
     }
     public void addNewMatchFolder(String directory, TournamentService tournamentService) {
         Stream.of(new File(directory).listFiles())

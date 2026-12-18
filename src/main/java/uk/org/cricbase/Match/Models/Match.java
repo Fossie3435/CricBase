@@ -26,7 +26,7 @@ public class Match {
     private long id;
     
     private List<Inning> innings; 
-    private int overs;
+    private Integer overs;
     private String matchFormat;
     private String gender;    
     private int ballsPerOver;
@@ -151,10 +151,10 @@ public class Match {
     
     @JsonSetter("info")
     private void unpackInfo(Map<String, Object> info) {
-        this.overs = (int) info.get("overs");
+        this.overs = (Integer) info.getOrDefault("overs", null);
         this.matchFormat = (String) info.get("match_type");
         this.gender = (String) info.get("gender");
-        this.ballsPerOver = (int) info.get("balls_per_over");
+        this.ballsPerOver = (int) info.getOrDefault("balls_per_over", 6);
         //this.dates = (List<Date>) info.get("dates");
         this.teamType = (String) info.get("team_type");
         this.season = (String) info.get("season");
@@ -266,14 +266,6 @@ public class Match {
 
     public void setInnings(List<Inning> innings) {
         this.innings = innings;
-    }
-
-    public int getOvers() {
-        return overs;
-    }
-
-    public void setOvers(int overs) {
-        this.overs = overs;
     }
 
     public String getMatchFormat() {
@@ -507,5 +499,13 @@ public class Match {
 
 	public void setTournamentString(String tournamentString) {
 		this.tournamentString = tournamentString;
+	}
+
+	public Integer getOvers() {
+		return overs;
+	}
+
+	public void setOvers(Integer overs) {
+		this.overs = overs;
 	}
 }

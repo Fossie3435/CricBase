@@ -1,5 +1,6 @@
 package uk.org.cricbase.Match;
 
+import java.io.File;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,9 +39,9 @@ public class MatchController {
     
     @GetMapping("/test")
     public ResponseEntity<Void> testMatch() {
-        long matchId = 1252696;
-        //long matchId = 1355588;
-        //matchService.updateDate(matchService.openNewMatchFromJson(new File("src/main/resources/hnd_json/" + matchId + ".json")));
+        long matchId = 1496571;
+        matchService.addNewMatch(new File("src/main/resources/" + matchId + ".json"), null );
+
         return ResponseEntity.accepted().build();
     }
     
