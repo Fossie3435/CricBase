@@ -27,6 +27,11 @@ public class PlayerController {
 		return ResponseEntity.ok(playerService.findActivePlayersWithoutNicknames());
 	}
 
+	@GetMapping("/missinginfo")
+	public ResponseEntity<List<Player>> getActivePlayersWithMissingInfo() {
+		return ResponseEntity.ok(playerService.findActivePlayersWithMissingInfo());
+	}
+
 	@GetMapping("/search")
 	public ResponseEntity<List<Player>> searchPlayers(@RequestParam String search) {
 		return ResponseEntity.ok(playerService.searchPlayers(search));
@@ -62,4 +67,5 @@ public class PlayerController {
         }
         return ResponseEntity.badRequest().build();
     } 
+	
 }

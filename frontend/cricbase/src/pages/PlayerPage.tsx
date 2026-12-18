@@ -14,7 +14,7 @@ function PlayerPage() {
 				`http://localhost:8080/players/${id}`
 			);
 			const data = await response.json();
-
+			
 			setPlayer(data)
 		}
 
@@ -26,13 +26,15 @@ function PlayerPage() {
 	if(!player) {
 		return <p>Loading...</p>;
 	}
+	console.log(player);
 	return ( 
 		<div className="playerPage">
 			<h1>{player.nickname}</h1>
 			<h3><i>{player.name}</i></h3>
 			<h3>{getRole(player)}</h3>
 			<h3>{getPlayerHandedness(player)}</h3>
-			<h3>{getPlayerBowlingStyle(player)}</h3>
+			<h4>Bowling: {getPlayerBowlingStyle(player)}</h4>
+			<h4>Batting: {getBattingRole(player)} </h4>
 			<PlayerStatsBlock id={id}/>
 		</div>
 	)

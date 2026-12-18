@@ -64,7 +64,7 @@ export function getPlayerHandedness(player: Player) {
 
 export function getPlayerBowlingStyle(player: Player): string | null {
 	if(player.bowlingStyle == null) {
-		return null;
+		return "N/A";
 	}
 
 	if(player.bowlingHandedness == null || player.bowlingHandedness == "MIXED") {

@@ -47,14 +47,19 @@ public interface PlayerMapper {
     
     
     @Update("""
-            UPDATE players
-            SET
-                cricinfo_id = #{cricInfoId},
-                name = #{name},
-                nickname = #{nickname},
-                unique_name = #{uniqueName}
-            WHERE id = #{id}
-            """)
+		UPDATE players
+		SET
+			cricinfo_id = #{cricInfoId},
+			name = #{name},
+			nickname = #{nickname},
+			unique_name = #{uniqueName},
+			scorecard_name = #{scorecardName},
+			batting_handedness = #{battingHandedness},
+			bowling_handedness = #{bowlingHandedness},
+			bowling_style = #{bowlingStyle},
+			role = #{role}
+		WHERE id = #{id}
+    """)
     void update(Player player);
     
     @Delete("DELETE FROM players WHERE id=#{id}")
@@ -137,5 +142,31 @@ public interface PlayerMapper {
 		ON pt.player_Id = p.id 
 	""")
     List<String> findActivePlayerIds();
+
+
+	@ResultMap("playerResult")
+	@Select("""
+		SELECT 
+			DISTINCT p.*,
+			COALESCE(SUM(bas.balls_faced), 0) +
+        	COALESCE(SUM(bos.balls_bowled), 0) AS balls
+		FROM players p 
+		FULL OUTER JOIN batting_stats bas
+		ON p.id = bas.batter_id
+		FULL OUTER JOIN bowling_stats bos
+		ON p.id = bos.bowler_id
+		WHERE 
+			p.batting_handedness IS NULL
+			OR
+			p.bowling_handedness IS NULL
+			OR
+			p.bowling_style IS NULL
+			OR
+			p.role IS NULL
+		GROUP BY p.id
+		ORDER BY balls DESC
+		LIMIT 50
+	""")
+    List<Player> findActivePlayersWithMissingInfo();
 
 }

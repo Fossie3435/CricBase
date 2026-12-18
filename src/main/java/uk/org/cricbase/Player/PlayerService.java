@@ -63,6 +63,10 @@ public class PlayerService {
 		this.playerMapper.updateBattingRole(playerId);
 	}
 
+    public List<Player> findActivePlayersWithMissingInfo() {
+		return this.playerMapper.findActivePlayersWithMissingInfo();
+    }
+
     
     
         
