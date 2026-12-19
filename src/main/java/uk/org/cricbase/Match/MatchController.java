@@ -47,8 +47,9 @@ public class MatchController {
     
     @GetMapping("/testfolder")
     public ResponseEntity<Void> testMatchFolder() {
-        String folderName = "hnd_json";
-        matchService.updateDates("src/main/resources/" + folderName);
+        //String folderName = "hnd_json";
+		String folderName = "test";
+        matchService.addNewMatchFolder("src/main/resources/" + folderName, null);
         return ResponseEntity.accepted().build();
     }
 

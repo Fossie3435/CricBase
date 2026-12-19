@@ -2,8 +2,8 @@ package uk.org.cricbase.Match;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.ObjectOutputStream.PutField;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -83,6 +83,7 @@ public class MatchService {
     }
     
     public Stream<Match> openMatchFolderFromJson(String directory, TournamentService tournamentService) {
+		System.out.println("Opening Folder: " + directory); 
         return Stream.of(new File(directory)
                 .listFiles())
                 .map(match -> openNewMatchFromJson(match, tournamentService));
@@ -93,16 +94,22 @@ public class MatchService {
     public void addNewMatch(File newMatch, TournamentService tournamentService) {
         Match match = openNewMatchFromJson(newMatch, tournamentService);
 		if(tournamentService != null) {
-			if (match.getTournament() != null) {
+			if (match.getTournament() == null) {
 				System.out.println("Import Failed! No tournament attached when expected!");
 				return;
 			}
 			if(match.getTeamOne().getRoster() == null) {
-				System.out.println("Import Failed! Roster for team one [" + match.getTeamTwo().getName() + "]is not attached");
-				return;
+				System.out.println("Import Failed! Roster for team one [" + match.getTeamOne().getName() + "] is not attached");
+				//return;
 			}
 			if (match.getTeamTwo().getRoster() == null) {
-				System.out.println("Import Failed! Roster for team two [" +  match.getTeamTwo().getName() + "[is not attached");
+				System.out.println("Import Failed! Roster for team two [" +  match.getTeamTwo().getName() + "] is not attached");
+			//	return;
+			}
+		}
+		if(match.getMatchTypeNumber() != null) {
+			if (matchMapper.doesMatchExist(match.getMatchTypeNumber())) {
+				System.out.println("Match Exists!");
 				return;
 			}
 		}
@@ -155,6 +162,7 @@ public class MatchService {
                 }
             }
         }
+		System.out.printf("Inserted Match: %s Vs. %s on %s\n", match.getTeamOne().getName(), match.getTeamTwo().getName(), match.getDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
 		return true;
     }
     public void addNewMatchFolder(String directory, TournamentService tournamentService) {

@@ -15,6 +15,7 @@ import uk.org.cricbase.Player.PlayerService;
 import uk.org.cricbase.Roster.Roster;
 import uk.org.cricbase.Roster.RosterService;
 import uk.org.cricbase.Team.Team;
+import uk.org.cricbase.Tournament.Tournament;
 import uk.org.cricbase.Tournament.TournamentEdition;
 import uk.org.cricbase.Tournament.TournamentService;
 
@@ -34,8 +35,9 @@ public class Match {
     private String teamType;
     private String season;
     private LocalDate date;
-    private String venue;
+   private String venue;
     private String city;
+	private Integer matchTypeNumber;
     
     private Ground ground;
     
@@ -81,14 +83,20 @@ public class Match {
 );
             Player teamOnePlayer = playerService.getPlayerById( (String) registry.getOrDefault(nameStrings[0].get(i), "")).orElse(null); // should be modified to work if no player class is found
 			if(teamOnePlayer == null) {
-				System.out.println(nameStrings[0].get(i));
+				teamOnePlayer = new Player();
+				teamOnePlayer.setName(nameStrings[0].get(i));
+				teamOnePlayer.setId( (String) registry.getOrDefault(nameStrings[0].get(i), null));
+				playerService.addNewPlayer(teamOnePlayer);
 			}
             teamOnePlayers.put(nameStrings[0].get(i), teamOnePlayer);
         }
         for(int i = 0; i < nameStrings[1].size(); i++) {
             Player teamTwoPlayer = playerService.getPlayerById((String) registry.getOrDefault(nameStrings[1].get(i), (""))).orElse(null);
 			if(teamTwoPlayer == null) {
-				System.out.println(nameStrings[1].get(i));
+				teamTwoPlayer = new Player();
+				teamTwoPlayer.setName(nameStrings[1].get(i));
+				teamTwoPlayer.setId( (String) registry.getOrDefault(nameStrings[1].get(i), null));
+				playerService.addNewPlayer(teamTwoPlayer);
 			}
             teamTwoPlayers.put(nameStrings[1].get(i), teamTwoPlayer);            
         }
@@ -129,8 +137,13 @@ public class Match {
 	}
 
 	public void initTournamentEdition(TournamentService tournamentService) {
-		this.tournament = tournamentService.findTournamentEditionForNewMatch(tournamentString, season, gender)
-			.orElse(null);	
+		if (this.tournamentString == null) {
+			return;
+		}
+		Tournament tournament = tournamentService.findTournamentForNewMatch(tournamentString, season, gender);
+		if(tournament != null) {
+			this.tournament = tournamentService.findTournamentEditionInTournament(tournament, season).orElse(null);
+		}
 	}
 
 	public void initRosters(RosterService rosterService) {
@@ -147,6 +160,7 @@ public class Match {
 			}
 		}
 
+
 	}
     
     @JsonSetter("info")
@@ -157,7 +171,7 @@ public class Match {
         this.ballsPerOver = (int) info.getOrDefault("balls_per_over", 6);
         //this.dates = (List<Date>) info.get("dates");
         this.teamType = (String) info.get("team_type");
-        this.season = (String) info.get("season");
+        this.season = String.valueOf(info.get("season"));
         
         List<String> dates = (List<String>) info.get("dates");
         this.date = LocalDate.parse(dates.get(0));
@@ -182,13 +196,18 @@ public class Match {
         this.registry = (Map<String, Object>) ((Map<String, Object>) info.get("registry")).get("people"); // gross
 
         Map<String, Object> event = (Map<String, Object>) info.get("event");
-        if(event.containsKey("match_number")) {
-            this.matchNumber = (int) event.get("match_number");   
-            this.matchType = MatchType.GROUP_STAGE;
-        } else {
-            this.matchType = MatchType.KNOCKOUT;
-        }
-        this.tournamentString = (String) event.get("tournament");
+		if(event != null) {
+			if(event.containsKey("match_number")) {
+				this.matchNumber = (int) event.get("match_number");   
+				this.matchType = MatchType.GROUP_STAGE;
+			} else {
+				this.matchType = MatchType.KNOCKOUT;
+			}
+       		this.tournamentString = (String) event.get("tournament");
+			if(tournamentString == null) {
+				this.tournamentString = (String) event.get("name");
+			}
+		}
         
         List<String> playerOfTheMatchStrings = ((List<String>) info.get("player_of_match"));
         if(playerOfTheMatchStrings != null && playerOfTheMatchStrings.size() > 0) {
@@ -196,35 +215,43 @@ public class Match {
         }
         
         Map<String, Object> toss = (Map<String, Object>) info.get("toss");
-        this.tossWinnerString = (String) toss.get("winner");
-        this.tossDecision = (String) toss.get("decision");
+		if (toss != null && toss.get("winner") != null  && toss.get("decision") != null) {
+       		this.tossWinnerString = (String) toss.get("winner");
+        	this.tossDecision = (String) toss.get("decision");
+		}
         
         if(tossDecision.equals("field")) {
             this.tossDecision = "bowl";
         }
         Map<String, Object> outcome = (Map<String, Object>) info.get("outcome");
-        
-        if(outcome.get("winner") == null) {
-            switch( (String) outcome.get("result")) {
-                case "tie":
-                    this.resultType = ResultType.TIE;
-                    break;
-                case "no result":
-                    this.resultType = ResultType.NO_RESULT;
-                    break;
-                case "draw":
-                    this.resultType = ResultType.DRAW;
-                    break;
-                default:
-                    this.resultType = ResultType.ABANDONED;
-                    break;
-            }
-        } else {
-            this.resultType = ResultType.RESULT;
-            initWinner( (String) outcome.get("winner"));
-            initWinMargin((Map<String, Object>) outcome.get("by"));
-                
-        }
+        if(outcome != null) {
+			if(outcome.get("winner") == null) {
+				switch( (String) outcome.get("result")) {
+					case "tie":
+						this.resultType = ResultType.TIE;
+						break;
+					case "no result":
+						this.resultType = ResultType.NO_RESULT;
+						break;
+					case "draw":
+						this.resultType = ResultType.DRAW;
+						break;
+					default:
+						this.resultType = ResultType.ABANDONED;
+						break;
+				}
+			} else {
+				this.resultType = ResultType.RESULT;
+				initWinner( (String) outcome.get("winner"));
+				if(outcome.get("by") != null) {
+					initWinMargin((Map<String, Object>) outcome.get("by"));
+				}
+			}
+
+			if (info.get("match_type_number") != null) {
+				this.matchTypeNumber = (Integer) info.get("match_type_number");
+			}
+		}
     }
     public void initWinner(String winnerString) {
         if(this.teamOne.getName().equals(winnerString)) {
@@ -507,5 +534,13 @@ public class Match {
 
 	public void setOvers(Integer overs) {
 		this.overs = overs;
+	}
+
+	public Integer getMatchTypeNumber() {
+		return matchTypeNumber;
+	}
+
+	public void setMatchTypeNumber(Integer matchTypeNumber) {
+		this.matchTypeNumber = matchTypeNumber;
 	}
 }

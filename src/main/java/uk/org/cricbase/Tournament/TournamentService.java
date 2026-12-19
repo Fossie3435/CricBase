@@ -46,33 +46,27 @@ public class TournamentService {
 		this.activeTournaments = new ArrayList<>();
 	}
 
-	public Optional<TournamentEdition> findTournamentEditionForNewMatch(String name, String season, String gender) {
-		if(activeTournaments.size() == 0) {
-			System.out.println("no active tournaments");
-			return Optional.empty();
-		} else if(activeTournaments.size() == 1 && activeTournaments.getFirst().getGender().equals(gender)) {
-			return findTournamentEditionInTournament(activeTournaments.getFirst(), season);
-		} else {
-			for(Tournament t : activeTournaments) {
-				if(t.getName().equals(name)) {
-					return findTournamentEditionInTournament(t, season);
-				}
+	public Tournament findTournamentForNewMatch(String name, String season, String gender) {
+		System.out.println("Checking Tournaments...");
+		for(Tournament t : activeTournaments) {
+			System.out.println("Tournament: " + t.getName());
+			System.out.println("Name Provided: " + name);
+			if(
+					t.getName().equals(name) &&
+					t.getGender().equals(gender)
+			) {
+				return t;
 			}
-			System.out.println("Could not find tournament, searching with name: " + name + " season: " + season + " gender: " + gender); 
-			return Optional.empty();
 		}
+		return null;
 	}
 
-	private Optional<TournamentEdition> findTournamentEditionInTournament(Tournament t, String season) {
+	public Optional<TournamentEdition> findTournamentEditionInTournament(Tournament t, String season) {
 		for(TournamentEdition te : t.getEditions()) {
-			System.out.println("TE: " + te.getSeason());
-			System.out.println("INPUT: " + season);
 			if(te.getSeason().equals(season)) {
-				System.out.println("found season");
 				return Optional.of(te);
 			}
 		}
-		System.out.println("Could not find tournament edition with that season");
 		return Optional.empty();	
 	}
 
@@ -92,8 +86,9 @@ public class TournamentService {
         } catch(DuplicateKeyException e) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "tournament already exists");
         }
-		this.activeTournaments.add(tournament);	
-	
+		System.out.println("Adding tournament to active list");
+		this.activeTournaments.add(tournament);		
+
 		this.matchService.addNewMatchFolder("src/main/resources/" + request.folderName(), this);
 		
 		this.activeTournaments.remove(tournament);
@@ -111,6 +106,10 @@ public class TournamentService {
     
     public TournamentEdition createTournamentEdition(TournamentEditionCreateRequest request) {
         TournamentEdition tournament = new TournamentEdition(request);
+		return this.createTournamentEdition(tournament);
+    }
+
+    public TournamentEdition createTournamentEdition(TournamentEdition tournament) {
 		if(tournament.getTournamentId() == null) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid request");
 		}
@@ -185,4 +184,6 @@ public class TournamentService {
 			updateTournamentEditionPoints(id);
 		}
 	}
+
+
 }

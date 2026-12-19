@@ -231,9 +231,9 @@ public interface MatchMapper {
     
     @Insert("""
             INSERT INTO matches
-            (balls_per_over, gender, match_number, match_format, overs, season, team_type, ground_id, player_of_the_match_id, result_type, type, date, tournament_id) 
+            (balls_per_over, gender, match_number, match_type_number, match_format, overs, season, team_type, ground_id, player_of_the_match_id, result_type, type, date, tournament_id) 
             VALUES
-            (#{ballsPerOver}, #{gender}, #{matchNumber}, #{matchFormat}, #{overs}, #{season}, #{teamType}, #{ground.id}, #{playerOfTheMatch.id}, #{resultType}::result_type, #{matchType}::match_type, #{date}, #{tournament.id}) 
+            (#{ballsPerOver}, #{gender}, #{matchNumber}, #{matchTypeNumber}, #{matchFormat}, #{overs}, #{season}, #{teamType}, #{ground.id}, #{playerOfTheMatch.id}, #{resultType}::result_type, #{matchType}::match_type, #{date}, #{tournament.id}) 
             """)
     @Options(useGeneratedKeys = true, keyProperty = "id")
     void insertMatch(Match match);
@@ -474,4 +474,13 @@ public interface MatchMapper {
 		ORDER BY match_number
 	""")
     List<Integer> getMatchNumbersByTournamentEditionId(@Param("tId") long id);
+
+	@Select("""
+		SELECT EXISTS (
+			SELECT 1 
+			FROM matches 
+			WHERE match_type_number = #{mTN}
+		)
+	""")
+    boolean doesMatchExist(@Param("mTN") int matchTypeNumber);
 }

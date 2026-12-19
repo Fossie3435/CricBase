@@ -29,6 +29,9 @@ public class RosterService {
 
 	public void addNewRoster(RosterCreateRequest request) {
 		Roster roster = request.createRoster();	
+		addNewRoster(roster);
+	}
+	public void addNewRoster(Roster roster) {
 		TournamentEdition te = tournamentMapper.findTournamentEditionById(roster.getTournament().getId());
 		roster.setDefaultDates(te.getStart(), te.getEnd());
 		try {
@@ -45,7 +48,6 @@ public class RosterService {
 			System.out.println("player insert failed");
 			// log missing player
 		}
-		
 	}
 
     public void addPlayersToRoster(long rosterId, List<PlayerRosterCreateRequest> request) {

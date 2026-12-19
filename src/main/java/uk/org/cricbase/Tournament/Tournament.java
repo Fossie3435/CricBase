@@ -18,6 +18,9 @@ public class Tournament {
         this.editions = request.getEditions();  
     }
 
+    public Tournament() {
+    }
+
     public long getId() {
         return id;
     }

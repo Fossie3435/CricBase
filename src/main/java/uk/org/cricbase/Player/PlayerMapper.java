@@ -37,10 +37,9 @@ public interface PlayerMapper {
     
     @Insert("""
             INSERT INTO players 
-            (cricinfo_id, name, unique_name)
+            (id, name, unique_name)
             VALUES
-            (#{cricInfoId}, #{name}, #{uniqueName})
-            
+            (#{id}, #{name}, #{uniqueName})
     """)
     @Options (useGeneratedKeys = false)
     void insert(Player player);
