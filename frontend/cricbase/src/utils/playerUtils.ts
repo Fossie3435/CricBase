@@ -10,3 +10,13 @@ export function getPlayerOnTeam(team: TeamSummary, playerId: string | undefined)
 
 	return player;
 }
+
+export function getPlayerName(player: Player | null): string {
+	if (player == null) {
+		return "unknown";
+	}
+	if (player.nickname != null) {
+		return player.nickname;
+	} 
+	return player.name;
+}

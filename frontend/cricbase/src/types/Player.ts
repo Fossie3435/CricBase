@@ -1,9 +1,9 @@
 export interface Player {
 	id: string,
 	name: string,
-	nickname:string,
+	nickname?:string,
 	uniqueName:string,
-	scorecardName:string,
+	scorecardName?:string,
 	battingHandedness?: string,
 	bowlingHandedness?: string,
 	battingRole?:string,

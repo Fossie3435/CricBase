@@ -52,6 +52,7 @@ public class TeamSummary {
     public static void findUniqueNames(List<TeamSummary> teams) {
 		Map<String, List<Player>> grouped = teams.stream()
 			.flatMap(team -> team.getPlayers().stream())
+			.filter(player -> player.getScorecardName() != null)
 			.collect(Collectors.groupingBy(player -> player.getScorecardName()));
 
 		grouped.values().stream().filter(players -> players.size() > 1)
