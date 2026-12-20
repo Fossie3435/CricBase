@@ -162,7 +162,7 @@ public interface MatchMapper {
             FROM innings
             JOIN teams ON innings.batting_team_id = teams.id
             WHERE innings.match_id = #{matchId}
-			ORDER BY is_super_over
+			ORDER BY inning_number 
             """)
     List<InningSummary> findInningSummariesByMatchId(long matchId);
     
@@ -211,7 +211,7 @@ public interface MatchMapper {
 			JOIN teams batting ON batting.id = i.batting_team_id
 			JOIN teams bowling ON bowling.id = i.bowling_team_id
             WHERE i.match_id = #{matchId}
-			ORDER BY is_super_over
+			ORDER BY inning_number
             """)
     List<DetailedInningSummary> findDetailedInningSummaryByMatchId(long matchId);
     
