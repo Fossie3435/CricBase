@@ -3,6 +3,7 @@ import { useParams, useSearchParams } from "react-router-dom";
 import { BowlingLeaderboardEntry } from "../types/Statline";
 import './Leaderboard.css';
 import { getShortBowlingPeformanceSummary } from '../utils/bowlingPerformance'
+import { getPlayerNickname } from "../utils/playerUtils";
 
 interface BowlingLeaderboardProps {
 	type: string;
@@ -51,7 +52,7 @@ function BowlingLeaderboard({type}: BowlingLeaderboardProps) {
 		let result: number;
 		switch (sortColumn) {
 			case "player":
-				result = a.player.nickname.localeCompare(b.player.nickname);
+				result = getPlayerNickname(a.player).localeCompare(getPlayerNickname(b.player));
 				break;
 			case "matches":
 				result = b.statLine.matches - a.statLine.matches;
@@ -129,7 +130,7 @@ function BowlingLeaderboard({type}: BowlingLeaderboardProps) {
 				<tbody>
 					{sortedLeaderboard.map((e) => (
 						<tr>
-							<td>{e.player.nickname}</td>
+							<td>{getPlayerNickname(e.player)}</td>
 							<td>{e.statLine.matches}</td>
 							<td>{e.statLine.innings}</td>
 							<td>{e.statLine.economyRate.toFixed(2)}</td>

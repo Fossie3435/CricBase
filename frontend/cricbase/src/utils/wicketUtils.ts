@@ -1,5 +1,5 @@
 import { TeamSummary, WicketSummary } from "../types/Match";
-import { getPlayerName, getPlayerOnTeam } from "./playerUtils";
+import {  getPlayerOnTeam, getPlayerScorecardName } from "./playerUtils";
 
 export function getWicketString(bowlingTeam: TeamSummary, wicket: WicketSummary): string {
 	if(wicket == null) {
@@ -18,29 +18,29 @@ export function getWicketString(bowlingTeam: TeamSummary, wicket: WicketSummary)
 				if (wicket.fielders[0]?.substitute) {
 					var fielder = "sub"; 
 				} else {
-					fielder = getPlayerName(getPlayerOnTeam(bowlingTeam, wicket.fielders[0]?.fielder));
+					fielder = getPlayerScorecardName(getPlayerOnTeam(bowlingTeam, wicket.fielders[0]?.fielder));
 				}
-				var bowler = getPlayerName(getPlayerOnTeam(bowlingTeam, wicket.bowlerId));
+				var bowler = getPlayerScorecardName(getPlayerOnTeam(bowlingTeam, wicket.bowlerId));
 				
 				return "c " + fielder+ " b " + bowler
 			}
 		case "bowled":
-			var bowler	= getPlayerName(getPlayerOnTeam(bowlingTeam, wicket.bowlerId))
+			var bowler	= getPlayerScorecardName(getPlayerOnTeam(bowlingTeam, wicket.bowlerId))
 			return "b " + bowler
 		case "lbw":
-			var bowler	= getPlayerName(getPlayerOnTeam(bowlingTeam, wicket.bowlerId))
+			var bowler	= getPlayerScorecardName(getPlayerOnTeam(bowlingTeam, wicket.bowlerId))
 			return "lbw " + bowler
 		case "stumped":
 			if (wicket.fielders[0]?.substitute) {
 					var fielder = "sub"; 
 				} else {
-					fielder = getPlayerName(getPlayerOnTeam(bowlingTeam, wicket.fielders[0]?.fielder));
+					fielder = getPlayerScorecardName(getPlayerOnTeam(bowlingTeam, wicket.fielders[0]?.fielder));
 				}
-				var bowler = getPlayerName(getPlayerOnTeam(bowlingTeam, wicket.bowlerId));
+				var bowler = getPlayerScorecardName(getPlayerOnTeam(bowlingTeam, wicket.bowlerId));
 			return "st " + fielder + " b " + bowler
 		case "run out":
 			console.log(wicket.fielders)
-			var fielders = wicket.fielders.map((fielder) => (fielder.substitute ? "sub": getPlayerName(getPlayerOnTeam(bowlingTeam, fielder.fielder))));
+			var fielders = wicket.fielders.map((fielder) => (fielder.substitute ? "sub": getPlayerScorecardName(getPlayerOnTeam(bowlingTeam, fielder.fielder))));
 			var fieldersString = fielders[0];
 			for (let i = 1; i < fielders.length; i++) {
 				fieldersString+= "/"
@@ -49,7 +49,7 @@ export function getWicketString(bowlingTeam: TeamSummary, wicket: WicketSummary)
 			return "run out (" + fieldersString + ")";
 
 		case "hit wicket":
-			return "hit wicket b " + getPlayerName(getPlayerOnTeam(bowlingTeam, wicket.bowlerId))
+			return "hit wicket b " + getPlayerScorecardName(getPlayerOnTeam(bowlingTeam, wicket.bowlerId))
 		case "retired out":
 			return "retired out";
 		case "retired hurt":

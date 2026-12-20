@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { StatLeaderboard } from "../types/StatLeader";
 import "./TournamentEdition.css";
 import { Link } from "react-router-dom";
+import { getPlayerNickname } from "../utils/playerUtils";
 interface StatLeadersBlockProps {
 	id: string;
 	type: string;
@@ -36,7 +37,7 @@ function StatLeadersBlock( {id, type}: StatLeadersBlockProps ) {
 					to={`leaderboards/${statLeader.statType}?sort=${statLeader.statName}&ascending=false`} >
 					<h3>{statLeader.name}</h3>
 					{statLeader.entries.map((entry) => (
-						<h5 key={entry.entry}>{entry.entry}. {entry.player.nickname}: {entry.stat.toFixed(statLeader.decimalPlaces)} {statLeader.statUnit}</h5>
+						<h5 key={entry.entry}>{entry.entry}. {getPlayerNickname(entry.player)}: {entry.stat.toFixed(statLeader.decimalPlaces)} {statLeader.statUnit}</h5>
 					))}
 				</Link>
 			))}

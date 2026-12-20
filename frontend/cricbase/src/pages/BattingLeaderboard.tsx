@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom"
 import { BattingLeaderboardEntry } from "../types/Statline";
 import './Leaderboard.css';
 import { getShortBattingPerformanceSummary } from "../utils/battingPerformance";
+import { getPlayerNickname } from "../utils/playerUtils";
 
 interface BattingLeaderboardProps {
 	type: string;
@@ -73,7 +74,7 @@ function BattingLeaderboard( {type}: BattingLeaderboardProps ) {
 				result = (b.statLine.sixes - a.statLine.sixes);
 				break;
 			case "player":
-				result = a.player.nickname.localeCompare(b.player.nickname);
+				result = getPlayerNickname(a.player).localeCompare(getPlayerNickname(b.player));
 				break;
 			case "strikeRate":
 				result = b.statLine.strikeRate - a.statLine.strikeRate;
@@ -119,7 +120,7 @@ function BattingLeaderboard( {type}: BattingLeaderboardProps ) {
 				<tbody>
 					{sortedLeaderboard.map((e) => (
 						<tr>
-							<td>{e.player.nickname}</td>
+							<td>{getPlayerNickname(e.player)}</td>
 							<td>{e.statLine.matches}</td>
 							<td>{e.statLine.innings}</td>
 							<td>{e.statLine.innings - e.statLine.dismissals}</td>

@@ -1,5 +1,5 @@
 import { DetailedInningSummary, TeamSummary } from "../types/Match"
-import { getPlayerName, getPlayerOnTeam} from '../utils/playerUtils'
+import { getPlayerName, getPlayerNickname, getPlayerOnTeam, getPlayerScorecardName} from '../utils/playerUtils'
 import { getWicketString} from '../utils/wicketUtils'
 
 interface InningSummaryProps {
@@ -38,7 +38,7 @@ function InningSummary({inning, teams } : InningSummaryProps) {
 				</tr>
 				{inning.battingScorecard.map((bp) => (
 					<tr>
-						<td className={bp.dismissed ? "outBatterName": "notOutBatterName"}>{<a className="playerLink" href={'/players/' + bp.batterId}>{getPlayerName(getPlayerOnTeam(battingTeam, bp.batterId))}</a>}</td>
+						<td className={bp.dismissed ? "outBatterName": "notOutBatterName"}>{<a className="playerLink" href={'/players/' + bp.batterId}>{getPlayerNickname(getPlayerOnTeam(battingTeam, bp.batterId))}</a>}</td>
 						<td>{getWicketString(bowlingTeam, bp.wicket) }</td>
 						<td>{bp.runs}</td>
 						<td>{bp.ballsFaced}</td>
@@ -54,7 +54,7 @@ function InningSummary({inning, teams } : InningSummaryProps) {
 					<td><strong>Fall of Wickets</strong></td>
 					<td colSpan={5}>
 						{inning.fallOfWickets.map((fallOfWicket) => (
-							`${fallOfWicket.wicket}-${fallOfWicket.total} (${getPlayerOnTeam(battingTeam, fallOfWicket.batterId).scorecardName}, ${fallOfWicket.delivery})`
+							`${fallOfWicket.wicket}-${fallOfWicket.total} (${getPlayerScorecardName(getPlayerOnTeam(battingTeam, fallOfWicket.batterId))}, ${fallOfWicket.delivery})`
 						)).join(", ")}
 					</td>
 				</tr>
