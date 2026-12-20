@@ -1,6 +1,7 @@
 package uk.org.cricbase.Tournament;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import uk.org.cricbase.Roster.Roster;
@@ -28,6 +29,7 @@ public class TournamentEdition {
     }
     
     public TournamentEdition() {
+		this.rosters = new ArrayList<>();
 	}
 
 	public TournamentEdition(LocalDate start, LocalDate end) {

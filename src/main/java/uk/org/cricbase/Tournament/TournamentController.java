@@ -34,6 +34,12 @@ public class TournamentController {
         return ResponseEntity.ok().build();
     }
 
+	@PostMapping("/edition/alias")
+	public ResponseEntity<Void> addEditionAlias(@RequestBody TournamentEditionAlias request) {
+		this.tournamentService.addMatchesThroughAlias(request);
+		return ResponseEntity.ok().build();
+	}
+
 	@PostMapping("/{tournamentId}/matches")
 	public ResponseEntity<Void> addNewGroup(@PathVariable Long tournamentId) {
 		System.out.println("src/main/resources/" + "hnd_json");

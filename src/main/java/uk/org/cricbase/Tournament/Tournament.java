@@ -9,7 +9,7 @@ import java.util.List;
 public class Tournament {
     private long id;
     private String name;
-	private String gender;
+	private Gender gender;
     private List<TournamentEdition> editions;
     
     public Tournament(TournamentCreateRequest request) {
@@ -49,11 +49,11 @@ public class Tournament {
         this.editions.add(edition);
     }
 
-	public String getGender() {
+	public Gender getGender() {
 		return gender;
 	}
 
-	public void setGender(String gender) {
+	public void setGender(Gender gender) {
 		this.gender = gender;
 	}
 }

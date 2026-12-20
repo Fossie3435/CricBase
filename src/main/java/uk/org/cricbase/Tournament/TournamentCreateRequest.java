@@ -9,7 +9,7 @@ import java.util.List;
 public record TournamentCreateRequest (
 	String folderName,
     String name,
-	String gender,
+	Gender gender,
     List<TournamentEditionCreateRequest> editions
 ) {
     public List<TournamentEdition> getEditions() {

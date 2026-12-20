@@ -174,9 +174,9 @@ export default function TournamentForm() {
 					onChange={(e) => setGender(e.target.value)}
 				>
 					<option value="">Select gender</option>
-					<option value="male">Men</option>
-					<option value="female">Women</option>
-					<option value="mixed">Mixed</option>
+					<option value="MALE">Men</option>
+					<option value="FEMALE">Women</option>
+					<option value="MIXED">Mixed</option>
 				</select>
 			</label>
 

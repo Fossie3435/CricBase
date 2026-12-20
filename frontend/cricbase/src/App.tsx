@@ -13,6 +13,7 @@ import BowlingLeaderboard from './pages/BowlingLeaderboard'
 import TournamentPage from './pages/TournamentPage'
 import MissingMatches from './admin-pages/MissingMatches'
 import MissingPlayerInfo from './admin-pages/MissingPlayerInfo'
+import TournamentAlias from './admin-pages/TournamentAlias'
 
 function App() {
   	return (
@@ -33,6 +34,7 @@ function App() {
 				<Route path="/tournaments/:id/leaderboards/batting" element={<BattingLeaderboard type="tournaments" />} />
 				<Route path="/tournaments/editions/:id/leaderboards/bowling" element={<BowlingLeaderboard type="editions"/>} />
 				<Route path="/tournaments/:id/leaderboards/bowling" element={<BowlingLeaderboard type="tournaments" />} />
+				<Route path="/tournaments/alias" element={<TournamentAlias/>}/>
 				<Route path="/matches/missing" element={<MissingMatches/>}/>
 				<Route path="/players/missing-info" element={<MissingPlayerInfo />}/>
             </Routes>

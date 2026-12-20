@@ -143,6 +143,8 @@ public class Match {
 		Tournament tournament = tournamentService.findTournamentForNewMatch(tournamentString, season, gender);
 		if(tournament != null) {
 			this.tournament = tournamentService.findTournamentEditionInTournament(tournament, season).orElse(null);
+		} else {
+			this.tournament = tournamentService.findTournamentEditionFromAliases(tournamentString, season, gender, matchNumber, teamOne.getName(), teamTwo.getName());
 		}
 	}
 

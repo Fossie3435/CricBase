@@ -2,6 +2,7 @@ package uk.org.cricbase.Tournament;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 
@@ -31,6 +32,7 @@ public class TournamentService {
 	private final PointsService pointsService;
 
 	private ArrayList<Tournament> activeTournaments;
+	private HashMap<String, TournamentEditionAlias> aliasedTournaments;
 
 	public TournamentService(TournamentMapper tournamentMapper, 
 			MatchService matchService, 
@@ -44,16 +46,23 @@ public class TournamentService {
 		this.statLineService = statLineService;
 		this.pointsService = pointsService;
 		this.activeTournaments = new ArrayList<>();
+		this.aliasedTournaments = new HashMap<>();
 	}
 
 	public Tournament findTournamentForNewMatch(String name, String season, String gender) {
+		Gender genderTwo;
+		if(gender.equals("male")) {
+			genderTwo = Gender.MALE;
+		} else {
+			genderTwo = Gender.FEMALE;
+		}
 		System.out.println("Checking Tournaments...");
 		for(Tournament t : activeTournaments) {
 			System.out.println("Tournament: " + t.getName());
 			System.out.println("Name Provided: " + name);
 			if(
 					t.getName().equals(name) &&
-					t.getGender().equals(gender)
+					t.getGender().equals(genderTwo)
 			) {
 				return t;
 			}
@@ -62,7 +71,9 @@ public class TournamentService {
 	}
 
 	public Optional<TournamentEdition> findTournamentEditionInTournament(Tournament t, String season) {
+		System.out.println("finding season: " + season);
 		for(TournamentEdition te : t.getEditions()) {
+			System.out.println(te.getSeason());
 			if(te.getSeason().equals(season)) {
 				return Optional.of(te);
 			}
@@ -98,6 +109,17 @@ public class TournamentService {
 			this.statLineService.calculateStatlines(te.getId());
 		}
         return tournament;
+    }
+
+    public void addMatchesThroughAlias(TournamentEditionAlias request) {
+		this.aliasedTournaments.put(request.alias(), request);	
+		this.matchService.addNewMatchFolder("src/main/resources/" + request.folderName(), this);
+		this.aliasedTournaments.remove(request.alias());
+
+		for (TournamentEdition te: this.findTournamentEditionsById(request.tournamentId())) {
+			this.updateTournamentEditionDate(te.getId());
+			this.statLineService.calculateStatlines(te.getId());
+		}
     }
 
 	public String findTournamentNameById(Long tournamentId) {
@@ -184,6 +206,71 @@ public class TournamentService {
 			updateTournamentEditionPoints(id);
 		}
 	}
+
+    public TournamentEdition findTournamentEditionFromAliases(String tournamentString, String season, String gender, Integer matchNumber, String teamOne, String teamTwo) {
+		TournamentEditionAlias teAlias = this.aliasedTournaments.get(tournamentString);
+
+		if (teAlias == null) {
+			System.out.println("No alias found");
+			return null;
+		}
+
+		if (teAlias.matchNumberStart() != null) {
+			if(matchNumber == null || teAlias.matchNumberStart() > matchNumber) {
+				System.out.println("Match Number less than start");
+				return null;
+			}
+		}
+		if (teAlias.matchNumberEnd() != null) {
+			if(matchNumber == null || teAlias.matchNumberEnd() < matchNumber) {
+				return null;
+			}
+		}
+
+		if (teAlias.requiredTeams().size() > 0) {
+			boolean t1Found = false;
+			boolean t2Found = false;
+			System.out.println("Checking teams:");
+			System.out.println(teamOne);
+			System.out.println(teamTwo);
+			System.out.println("Required: teams");
+			for (String team: teAlias.requiredTeams()) {
+				if (teamOne.equals(team)) {
+					System.out.println("found team one");
+					t1Found = true;
+				}
+				if (teamTwo.equals(team)) {
+					System.out.println("found team two");
+					t2Found = true;
+				}
+			}
+			if (!(t1Found && t2Found)) {
+				System.out.println("did not find both teams");
+				return null;
+			}
+		}
+		Tournament t = this.findTournamentById(teAlias.tournamentId()).orElse(null);
+		if (t == null) {
+			System.out.println("no tournament found using id: " + teAlias.tournamentId());
+			return null;	
+		}	
+		Gender gender2 = Gender.FEMALE;
+		if (gender.equals("male")) {
+			System.out.println("male");
+			gender2 = Gender.MALE;
+		}
+		if (!t.getGender().equals(gender2)) {
+			System.out.println("gender did not match");
+			return null;
+		}
+			
+		return findTournamentEditionInTournament(t, season).orElse(null);
+    }
+
+	public Optional<Tournament> findTournamentById(long tournamentId) {
+		return this.tournamentMapper.findTournamentById( tournamentId);
+	}
+
 
 
 }

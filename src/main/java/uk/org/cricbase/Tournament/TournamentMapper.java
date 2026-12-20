@@ -2,6 +2,7 @@ package uk.org.cricbase.Tournament;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Many;
@@ -22,9 +23,9 @@ import org.apache.ibatis.annotations.Update;
 public interface TournamentMapper {
     @Insert("""
             INSERT INTO tournaments
-                (name)
+                (name, gender)
             VALUES 
-                (#{name})
+                (#{name}, #{gender}::gender)
             """)
     @Options(useGeneratedKeys = true, keyProperty = "id")
     void insertTournament(Tournament t);
@@ -163,4 +164,21 @@ public interface TournamentMapper {
 		FROM tournament_editions
 	""")
     List<Long> findAllTournamentEditionIds();
+
+	@Results(id = "tournament", value = {
+		@Result(property = "id", column = "id"),
+		@Result(property = "name", column = "name"),
+		@Result(property = "gender", column = "gender"),
+		@Result(property = "editions", column = "id", many=@Many(select = "uk.org.cricbase.Tournament.TournamentMapper.findTournamentEditionsByTournamentId"))
+	})
+	@Select("""
+		SELECT
+			id,
+			name,
+			gender
+		FROM 
+			tournaments
+		WHERE id = #{tId} 
+	""")
+    Optional<Tournament> findTournamentById(@Param("tId") long tournamentId);
 }
