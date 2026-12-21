@@ -9,8 +9,7 @@ export function getWicketString(bowlingTeam: TeamSummary, wicket: WicketSummary)
 		case "caught":
 			console.log(wicket.fielders)
 			if(wicket.bowlerId == wicket.fielders[0]?.fielder) {
-				console.log("caught and bowled")
-				return "c&b " + getPlayerOnTeam(bowlingTeam, wicket.bowlerId).scorecardName
+				return "c&b " + getPlayerScorecardName(getPlayerOnTeam(bowlingTeam, wicket.bowlerId))
 			} else {
 				console.log(wicket.fielders)
 				console.log("Bowler ID:", wicket.bowlerId);

@@ -1,5 +1,5 @@
 import { DetailedInningSummary, TeamSummary } from "../types/Match"
-import { getPlayerName, getPlayerNickname, getPlayerOnTeam, getPlayerScorecardName} from '../utils/playerUtils'
+import { getPlayerNickname, getPlayerOnTeam, getPlayerScorecardName} from '../utils/playerUtils'
 import { getWicketString} from '../utils/wicketUtils'
 
 interface InningSummaryProps {
@@ -72,7 +72,7 @@ function InningSummary({inning, teams } : InningSummaryProps) {
 				</tr>
 				{inning.bowlingScorecard.map((bp) => (
 					<tr>
-						<td><a className="playerLink" href={'/players/' + bp.bowlerId}> { getPlayerOnTeam(bowlingTeam, bp.bowlerId).nickname}</a></td>
+						<td><a className="playerLink" href={'/players/' + bp.bowlerId}> { getPlayerNickname(getPlayerOnTeam(bowlingTeam, bp.bowlerId))}</a></td>
 						<td>{ bp.ballsBowled}</td>
 						<td>{ bp.runsConceded}</td>
 						<td>{ bp.wicketsTaken}</td>
