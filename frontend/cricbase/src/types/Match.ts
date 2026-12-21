@@ -37,7 +37,7 @@ export interface Result {
 	type: string;
 	runsMargin: number;
 	wicketsMargin: number;
-	innings: number;
+	inningsMargin: number;
 }
 
 export interface Toss {
@@ -125,8 +125,10 @@ export function getResultString(result: Result): string {
 	switch (result.type) {
 		case "RESULT":
 			var returnString: string = result.winner + " won by ";
-
-			if(result.runsMargin != null) {
+			
+			if (result.inningsMargin != null) {
+				returnString += "an inning and " + result.runsMargin + " runs";
+			} else if(result.runsMargin != null) {
 				returnString += result.runsMargin + " runs";
 			} else if(result.wicketsMargin != null) {
 				returnString += result.wicketsMargin + " wickets";
@@ -140,8 +142,8 @@ export function getResultString(result: Result): string {
 			} else { 
 				return "Tie ("+ result.winner + " won super-over)";
 			}
-		case "DRAWN":
-			return "Draw"
+		case "DRAW":
+			return "Match Drawn"
 		case "ABANDONED":
 			return "Match abandoned without a ball bowled";
 	} 
