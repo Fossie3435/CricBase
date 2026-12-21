@@ -15,7 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import uk.org.cricbase.Match.MatchService;
 import uk.org.cricbase.Roster.Roster;
-import uk.org.cricbase.Roster.RosterMapper;
+import uk.org.cricbase.Roster.RosterService;
 import uk.org.cricbase.Statistics.StatLineService;
 import uk.org.cricbase.Tournament.Points.PointsService;
 
@@ -27,7 +27,7 @@ import uk.org.cricbase.Tournament.Points.PointsService;
 public class TournamentService {
     private final TournamentMapper tournamentMapper;
     private final MatchService matchService;
-	private final RosterMapper rosterMapper;
+	private final RosterService rosterService;
 	private final StatLineService statLineService;
 	private final PointsService pointsService;
 
@@ -36,13 +36,13 @@ public class TournamentService {
 
 	public TournamentService(TournamentMapper tournamentMapper, 
 			MatchService matchService, 
-			RosterMapper rosterMapper, 
+			RosterService rosterService, 
 			StatLineService statLineService, 
 			PointsService pointsService) {
 
 		this.tournamentMapper = tournamentMapper;
 		this.matchService = matchService;
-		this.rosterMapper = rosterMapper;
+		this.rosterService = rosterService;
 		this.statLineService = statLineService;
 		this.pointsService = pointsService;
 		this.activeTournaments = new ArrayList<>();
@@ -56,10 +56,7 @@ public class TournamentService {
 		} else {
 			genderTwo = Gender.FEMALE;
 		}
-		System.out.println("Checking Tournaments...");
 		for(Tournament t : activeTournaments) {
-			System.out.println("Tournament: " + t.getName());
-			System.out.println("Name Provided: " + name);
 			if(
 					t.getName().equals(name) &&
 					t.getGender().equals(genderTwo)
@@ -71,9 +68,7 @@ public class TournamentService {
 	}
 
 	public Optional<TournamentEdition> findTournamentEditionInTournament(Tournament t, String season) {
-		System.out.println("finding season: " + season);
 		for(TournamentEdition te : t.getEditions()) {
-			System.out.println(te.getSeason());
 			if(te.getSeason().equals(season)) {
 				return Optional.of(te);
 			}
@@ -91,7 +86,7 @@ public class TournamentService {
                 this.tournamentMapper.insertEdition(edition, tournament.getId());
 				for(Roster r : edition.getRosters()) {
 					r.setTournament(edition);
-					this.rosterMapper.insertRoster(r);
+					this.rosterService.insertRoster(r);
 				}
             }
         } catch(DuplicateKeyException e) {
@@ -107,6 +102,9 @@ public class TournamentService {
 		for(TournamentEdition te : tournament.getEditions()) {
 			this.updateTournamentEditionDate(te.getId());
 			this.statLineService.calculateStatlines(te.getId());
+			for (Roster roster: te.getRosters()) {
+				rosterService.insertCappedPlayersOnRoster(roster.getId());
+			}
 		}
         return tournament;
     }
@@ -118,6 +116,9 @@ public class TournamentService {
 
 		for (TournamentEdition te: this.findTournamentEditionsById(request.tournamentId())) {
 			this.updateTournamentEditionDate(te.getId());
+			for (Roster roster: te.getRosters()) {
+				this.rosterService.insertCappedPlayersOnRoster(roster.getId());
+			}
 			this.statLineService.calculateStatlines(te.getId());
 		}
     }
