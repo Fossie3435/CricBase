@@ -456,6 +456,7 @@ public interface StatLineMapper {
 			SELECT
 				te.season,
 				te.id AS tournament_edition_id,
+				te.name AS tournament_edition_name,
 
 				r.id AS roster_id,
 				r.tricode AS roster_tricode,
@@ -532,6 +533,7 @@ public interface StatLineMapper {
 			ss.average,
 
 			ts.tournament_edition_id,
+			ts.tournament_edition_name,
 			ts.roster_id,
 			ts.roster_tricode,
 

@@ -2,6 +2,7 @@ package uk.org.cricbase.Statistics;
 
 public class TournamentEditionBattingStatsSummary extends BattingStatsSummary {
 	private long tournamentEditionId;
+	private String tournamentEditionName;
 	private String rosterTricode;
 	private long rosterId;
 
@@ -31,6 +32,14 @@ public class TournamentEditionBattingStatsSummary extends BattingStatsSummary {
 
 	public void setRosterId(long rosterId) {
 		this.rosterId = rosterId;
+	}
+
+	public String getTournamentEditionName() {
+		return tournamentEditionName;
+	}
+
+	public void setTournamentEditionName(String tournamentEditionName) {
+		this.tournamentEditionName = tournamentEditionName;
 	}
 }
 

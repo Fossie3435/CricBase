@@ -13,7 +13,24 @@ export interface BattingLeaderboardEntry {
 }
 
 export interface BattingStatline {
-	tournament: TournamentEdition;
+	season: string;
+	tournamentStats: EventBattingStatline[];
+	matches: number;
+	innings: number;
+	runs: number;
+	ballsFaced: number;
+	fours: number;
+	sixes: number;
+	dismissals: number;
+	strikeRate: number;
+	average: number;
+	best: BattingPerformanceSummary;
+
+}
+
+export interface EventBattingStatline {
+	tournamentEditionId: number;
+	tournamentEditionName: string;
 	rosterTricode: string;
 	rosterId: number;
 	matches: number;

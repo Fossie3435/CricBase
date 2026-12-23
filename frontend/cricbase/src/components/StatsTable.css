@@ -14,3 +14,42 @@
     font-weight: bold;
     background-color: #f2f2f2;
 }
+
+.seasonRow {
+    cursor: pointer;
+}
+
+.seasonRow:hover {
+    background-color: #f0f0f0;
+}
+
+.expandedSeasonRow > td {
+    padding: 0;
+    background-color: #f8f8f8;
+}
+
+.eventStatsTable {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+.eventStatsTable th,
+.eventStatsTable td {
+    padding: 8px 12px;
+}
+
+.eventStatsTable tr {
+    background-color: transparent;
+}
+
+.eventName {
+    display: inline-block;
+    padding-left: 25px;
+}
+
+.eventName::before {
+    content: "↳";
+    margin-right: 8px;
+    color: #888;
+}

@@ -44,6 +44,7 @@
         extends="battingStatsSummary">
 
         <id property="tournamentEditionId" column="tournament_edition_id"/>
+		<result property="tournamentEditionName" column="tournament_edition_name"/>
         <result property="rosterId" column="roster_id"/>
         <result property="rosterTricode" column="roster_tricode"/>
 

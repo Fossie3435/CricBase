@@ -100,7 +100,7 @@ public interface MatchMapper {
 				tw.name AS toss_winner_name
             FROM matches m 
 			LEFT JOIN grounds g ON m.ground_id = g.id
-			LEFT JOIN tournament_editions t ON t.tournament_id = t.id 
+			LEFT JOIN tournament_editions t ON m.tournament_id = t.id 
 			LEFT JOIN players p ON m.player_of_the_match_id = p.id
 			LEFT JOIN teams w ON m.winner = w.id
 			LEFT JOIN teams tw ON m.toss_winner = tw.id 
