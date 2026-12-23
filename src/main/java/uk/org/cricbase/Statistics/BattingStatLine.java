@@ -6,7 +6,6 @@ import uk.org.cricbase.BattingPerformance.BattingPerformanceSummary;
 public class BattingStatLine {
 	private String batterId;
 	private long tournamentEditionId;
-	
 	private int matches;
 	private int innings;
 	private int ballsFaced;

@@ -1,12 +1,8 @@
 package uk.org.cricbase.Statistics;
 
 import uk.org.cricbase.BattingPerformance.BattingPerformanceSummary;
-import uk.org.cricbase.Tournament.TournamentEditionSummary;
 
 public class BattingStatsSummary {
-	private TournamentEditionSummary tournament;	
-	private String rosterTricode;
-	private Long rosterId;
 	private int matches;
 	private int innings;
 	private int runs;
@@ -18,14 +14,6 @@ public class BattingStatsSummary {
 	private float average;
 	private BattingPerformanceSummary best;
 	public BattingStatsSummary() {}
-
-	public TournamentEditionSummary getTournament() {
-		return tournament;
-	}
-
-	public void setTournament(TournamentEditionSummary tournament) {
-		this.tournament = tournament;
-	}
 
 	public int getMatches() {
 		return matches;
@@ -105,21 +93,5 @@ public class BattingStatsSummary {
 
 	public void setBest(BattingPerformanceSummary best) {
 		this.best = best;
-	}
-
-	public String getRosterTricode() {
-		return rosterTricode;
-	}
-
-	public void setRosterTricode(String rosterTricode) {
-		this.rosterTricode = rosterTricode;
-	}
-
-	public Long getRosterId() {
-		return rosterId;
-	}
-
-	public void setRosterId(Long rosterId) {
-		this.rosterId = rosterId;
 	}
 }

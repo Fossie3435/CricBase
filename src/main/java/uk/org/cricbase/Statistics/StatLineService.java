@@ -66,7 +66,8 @@ public class StatLineService {
 	}
 
     public CareerSummary getCareerStats(String playerId) {
-		List<BattingStatsSummary> battingStats = this.statLineMapper.getBattingStatsSummary(playerId);
+		//List<BattingStatsSummary> battingStats = this.statLineMapper.getBattingStatsSummary(playerId);
+		List<SeasonBattingStatsSummary> battingStats = this.statLineMapper.getSeasonBattingStatsSummary(playerId);
 		List<BowlingStatsSummary> bowlingStats = this.statLineMapper.getBowlingStatsSummary(playerId);
 		return new CareerSummary(bowlingStats, battingStats);
     }

@@ -23,4 +23,52 @@
 
 	</resultMap>
 
+
+    <!-- Base batting statistics -->
+    <resultMap id="battingStatsSummary"
+        type="uk.org.cricbase.Statistics.BattingStatsSummary">
+        <result property="matches" column="matches"/>
+        <result property="innings" column="innings"/>
+        <result property="runs" column="runs"/>
+        <result property="ballsFaced" column="balls_faced"/>
+        <result property="fours" column="fours"/>
+        <result property="sixes" column="sixes"/>
+        <result property="dismissals" column="dismissals"/>
+        <result property="strikeRate" column="strike_rate"/>
+        <result property="average" column="average"/>
+    </resultMap>
+
+    <!-- Tournament edition batting statistics -->
+    <resultMap id="tournamentEditionBattingStatsSummary"
+        type="uk.org.cricbase.Statistics.TournamentEditionBattingStatsSummary"
+        extends="battingStatsSummary">
+
+        <id property="tournamentEditionId" column="tournament_edition_id"/>
+        <result property="rosterId" column="roster_id"/>
+        <result property="rosterTricode" column="roster_tricode"/>
+
+        <result property="runs" column="tournament_runs"/>
+        <result property="ballsFaced" column="tournament_balls_faced"/>
+        <result property="matches" column="tournament_matches"/>
+        <result property="innings" column="tournament_innings"/>
+        <result property="fours" column="tournament_fours"/>
+        <result property="sixes" column="tournament_sixes"/>
+        <result property="dismissals" column="tournament_dismissals"/>
+        <result property="strikeRate" column="tournament_strike_rate"/>
+        <result property="average" column="tournament_average"/>
+    </resultMap>
+
+    <!-- Season batting statistics with nested tournament editions -->
+    <resultMap id="seasonBattingStatsSummary"
+        type="uk.org.cricbase.Statistics.SeasonBattingStatsSummary"
+        extends="battingStatsSummary">
+
+        <id property="season" column="season"/>
+
+        <collection property="tournamentStats"
+            resultMap="tournamentEditionBattingStatsSummary"
+		/> 
+
+    </resultMap>
+
 </mapper>

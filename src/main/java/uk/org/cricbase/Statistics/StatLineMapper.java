@@ -153,27 +153,7 @@ public interface StatLineMapper {
 	AND r.tournament_edition_id = bs.tournament_edition_id
 	ORDER BY lower(te.dates)
     """)
-@Results( id = "battingStatsSummary", value = {
-    @Result(property = "runs", column = "runs"),
-    @Result(property = "ballsFaced", column = "balls_faced"),
-    @Result(property = "matches", column = "matches"),
-    @Result(property = "innings", column = "innings"),
-    @Result(property = "fours", column = "fours"),
-    @Result(property = "sixes", column = "sixes"),
-    @Result(property = "dismissals", column = "dismissals"),
-	@Result(property = "strikeRate", column = "strike_rate"),
-	@Result(property = "average", column = "average"),
-    @Result(property = "tournament.id", column = "tournament_id"),
-    @Result(property = "tournament.name", column = "tournament_name"),
-    @Result(property = "tournament.start", column = "tournament_start"),
-    @Result(property = "tournament.end", column = "tournament_end"),
-    @Result(property = "tournament.edition", column = "tournament_edition"),
-	@Result(property = "tournament.season", column = "tournament_season"),
-	@Result(property = "best.runs", column = "best_runs"),
-	@Result(property = "best.isDismissed", column = "best_is_dismissed"),
-	@Result(property = "rosterTricode", column = "roster_tricode"),
-	@Result(property = "rosterId", column = "roster_id"),
-})
+	@ResultMap("battingStatsSummary")
     List<BattingStatsSummary> getBattingStatsSummary(String playerId);
 
 	@Results(id="statEntries", value = {
@@ -470,4 +450,109 @@ public interface StatLineMapper {
 		GROUP BY p.id, p.name, p.nickname, t.id, t.name, bbp.wicket_count, bbp.runs_conceded
 	""")
     List<BowlingLeaderboardEntry> getQualifiedBowlingStatsByTournamentId(long tournamentId);
+
+	@Select("""
+		WITH tournament_stats AS (
+			SELECT
+				te.season,
+				te.id AS tournament_edition_id,
+
+				r.id AS roster_id,
+				r.tricode AS roster_tricode,
+
+				SUM(bs.runs) AS runs,
+				SUM(bs.balls_faced) AS balls_faced,
+				SUM(bs.matches) AS matches,
+				SUM(bs.innings) AS innings,
+				SUM(bs.fours) AS fours,
+				SUM(bs.sixes) AS sixes,
+				SUM(bs.dismissals) AS dismissals,
+
+				100.0 * SUM(bs.runs)
+					/ NULLIF(SUM(bs.balls_faced), 0) AS strike_rate,
+
+				COALESCE(
+					1.0 * SUM(bs.runs)
+						/ NULLIF(SUM(bs.dismissals), 0),
+					SUM(bs.runs)
+				) AS average
+
+			FROM batting_stats bs
+			JOIN tournament_editions te
+				ON te.id = bs.tournament_edition_id
+			JOIN players_rosters pr ON pr.player_id = bs.batter_id 
+			JOIN rosters r ON pr.roster_id = r.id AND r.tournament_edition_id = te.id
+
+			WHERE bs.batter_id = #{playerId}
+
+			GROUP BY
+				te.season,
+				te.id,
+				r.id,
+    			r.tricode
+		),	season_stats AS (
+			SELECT
+				season,
+
+				SUM(runs) AS runs,
+				SUM(balls_faced) AS balls_faced,
+				SUM(matches) AS matches,
+				SUM(innings) AS innings,
+				SUM(fours) AS fours,
+				SUM(sixes) AS sixes,
+				SUM(dismissals) AS dismissals,
+
+				100.0 * SUM(runs)
+					/ NULLIF(SUM(balls_faced), 0) AS strike_rate,
+
+				COALESCE(
+					1.0 * SUM(runs)
+						/ NULLIF(SUM(dismissals), 0),
+					SUM(runs)
+				) AS average
+
+			FROM batting_stats bs 
+			JOIN tournament_editions te ON bs.tournament_edition_id = te.id
+			
+			WHERE bs.batter_id = #{playerId}
+			GROUP BY season
+		)
+
+		SELECT
+			ss.season,
+
+			ss.runs,
+			ss.balls_faced,
+			ss.matches,
+			ss.innings,
+			ss.fours,
+			ss.sixes,
+			ss.dismissals,
+			ss.strike_rate,
+			ss.average,
+
+			ts.tournament_edition_id,
+			ts.roster_id,
+			ts.roster_tricode,
+
+			ts.runs AS tournament_runs,
+			ts.balls_faced AS tournament_balls_faced,
+			ts.matches AS tournament_matches,
+			ts.innings AS tournament_innings,
+			ts.fours AS tournament_fours,
+			ts.sixes AS tournament_sixes,
+			ts.dismissals AS tournament_dismissals,
+			ts.strike_rate AS tournament_strike_rate,
+			ts.average AS tournament_average
+
+		FROM season_stats ss
+		JOIN tournament_stats ts
+			ON ts.season = ss.season
+
+		ORDER BY
+			ss.season ASC,
+			ts.tournament_edition_id ASC
+		""")
+	@ResultMap("seasonBattingStatsSummary")
+    List<SeasonBattingStatsSummary> getSeasonBattingStatsSummary(@Param("playerId") String playerId);
 }
