@@ -39,6 +39,8 @@ function BattingStatsBlock( {battingStats} : BattingStatProps) {
 					<th>Runs</th>
 					<th>Balls</th>
 					<th>Best</th>
+					<th>50s</th>
+					<th>100s</th>
 					<th>4s</th>
 					<th>6s</th>
 				</tr>
@@ -68,6 +70,8 @@ function BattingStatsBlock( {battingStats} : BattingStatProps) {
                     <td>{stat.runs}</td>
                     <td>{stat.ballsFaced}</td>
                     <td>{getShortBattingPerformanceSummary(stat.best)}</td>
+					<td>{stat.fifties}</td>
+					<td>{stat.centuries}</td>
                     <td>{stat.fours}</td>
                     <td>{stat.sixes}</td>
                 </tr>
@@ -88,6 +92,8 @@ function BattingStatsBlock( {battingStats} : BattingStatProps) {
                                         <th>Runs</th>
                                         <th>Balls</th>
                                         <th>Best</th>
+										<th>50s</th>
+										<th>100s</th>
                                         <th>4s</th>
                                         <th>6s</th>
                                     </tr>
@@ -109,7 +115,9 @@ function BattingStatsBlock( {battingStats} : BattingStatProps) {
                                             <td>{event.runs}</td>
                                             <td>{event.ballsFaced}</td>
                                             <td>{getShortBattingPerformanceSummary(event.best)}</td>
-                                            <td>{event.fours}</td>
+                                            <td>{event.fifties}</td>
+											<td>{event.centuries}</td>
+											<td>{event.fours}</td>
                                             <td>{event.sixes}</td>
                                         </tr>
                                     ))}

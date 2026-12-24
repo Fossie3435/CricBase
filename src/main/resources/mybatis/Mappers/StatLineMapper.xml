@@ -34,6 +34,8 @@
         <result property="fours" column="fours"/>
         <result property="sixes" column="sixes"/>
         <result property="dismissals" column="dismissals"/>
+		<result property="centuries" column="centuries"/>
+		<result property="fifties" column="fifties" />
         <result property="strikeRate" column="strike_rate"/>
         <result property="average" column="average"/>
 		<result property="best.runs" column="best_runs"/>
@@ -61,6 +63,8 @@
 		<result property="average" column="tournament_average"/>
 		<result property="best.runs" column="tournament_best_runs"/>
 		<result property="best.isDismissed" column="tournament_best_is_dismissed"/>
+		<result property="fifties" column="tournament_fifties"/>
+		<result property="centuries" column="tournament_centuries"/>
     </resultMap>
 
     <!-- Season batting statistics with nested tournament editions -->

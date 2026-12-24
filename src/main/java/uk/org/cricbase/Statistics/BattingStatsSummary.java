@@ -12,6 +12,8 @@ public class BattingStatsSummary {
 	private int dismissals;
 	private float strikeRate;
 	private float average;
+	private int centuries;
+	private int fifties;
 	private BattingPerformanceSummary best;
 	public BattingStatsSummary() {}
 
@@ -93,5 +95,21 @@ public class BattingStatsSummary {
 
 	public void setBest(BattingPerformanceSummary best) {
 		this.best = best;
+	}
+
+	public int getCenturies() {
+		return centuries;
+	}
+
+	public void setCenturies(int centuries) {
+		this.centuries = centuries;
+	}
+
+	public int getFifties() {
+		return fifties;
+	}
+
+	public void setFifties(int fifties) {
+		this.fifties = fifties;
 	}
 }

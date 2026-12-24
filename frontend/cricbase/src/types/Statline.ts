@@ -25,6 +25,8 @@ export interface BattingStatline {
 	strikeRate: number;
 	average: number;
 	best: BattingPerformanceSummary;
+	fifties: number;
+	centuries: number;
 
 }
 
@@ -43,6 +45,8 @@ export interface EventBattingStatline {
 	strikeRate: number;
 	average: number;
 	best: BattingPerformanceSummary;
+	fifties: number;
+	centuries: number;
 }
 
 export interface BowlingLeaderboardEntry {

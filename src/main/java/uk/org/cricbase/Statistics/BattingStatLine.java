@@ -13,6 +13,8 @@ public class BattingStatLine {
 	private int dismissals;
 	private int fours;
 	private int sixes;
+	private int fifties;
+	private int centuries;
 	private BattingPerformance best;
 	
 	public BattingStatLine(String playerId, long tournamentId) {
@@ -25,6 +27,8 @@ public class BattingStatLine {
 		this.fours = 0;
 		this.sixes = 0;
 		this.dismissals = 0;
+		this.fifties = 0;
+		this.centuries = 0;
 	}
 
 	public int getMatches() {
@@ -93,6 +97,11 @@ public class BattingStatLine {
 		if(bp.isDismissed()) {
 			this.dismissals++;
 		}
+		if(bp.getRuns() > 100) {
+			this.centuries++; 
+		} else if (bp.getRuns() > 50) {
+			this.fifties++;
+		}
 	}
 
 	public String getBatterId() {
@@ -117,5 +126,21 @@ public class BattingStatLine {
 
 	public void setBest(BattingPerformance best) {
 		this.best = best;
+	}
+
+	public int getFifties() {
+		return fifties;
+	}
+
+	public void setFifties(int fifties) {
+		this.fifties = fifties;
+	}
+
+	public int getCenturies() {
+		return centuries;
+	}
+
+	public void setCenturies(int centuries) {
+		this.centuries = centuries;
 	}
 }

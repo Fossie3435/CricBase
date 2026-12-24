@@ -45,9 +45,9 @@ public interface StatLineMapper {
 	
 	@Insert("""
 		INSERT INTO batting_stats
-			(batter_id, tournament_edition_id, runs, balls_faced, matches, innings, fours, sixes, dismissals, best)
+			(batter_id, tournament_edition_id, runs, balls_faced, matches, innings, fours, sixes, dismissals, best, fifties, centuries)
 		VALUES
-			(#{batterId}, #{tournamentEditionId}, #{runsScored}, #{ballsFaced}, #{matches}, #{innings}, #{fours}, #{sixes}, #{dismissals}, #{best.id})
+			(#{batterId}, #{tournamentEditionId}, #{runsScored}, #{ballsFaced}, #{matches}, #{innings}, #{fours}, #{sixes}, #{dismissals}, #{best.id}, #{fifties}, #{centuries})
 		ON CONFLICT (batter_id, tournament_edition_id) DO UPDATE SET
 			matches = EXCLUDED.matches,
 			innings = EXCLUDED.innings,
@@ -56,7 +56,9 @@ public interface StatLineMapper {
 			fours = EXCLUDED.fours,
 			sixes = EXCLUDED.sixes,
 			dismissals = EXCLUDED.dismissals,
-			best = EXCLUDED.best
+			best = EXCLUDED.best,
+			fifties = EXCLUDED.fifties,
+			centuries = EXCLUDED.centuries
 	""")
     void insertOrUpdateBattingStats(BattingStatLine battingStatLine);
 	
@@ -83,7 +85,7 @@ public interface StatLineMapper {
 		bp.wicket_count AS best_wickets,
 		bp.runs_conceded AS best_runs,
 		(1.0 * bs.runs_conceded / NULLIF(bs.wickets, 0)) AS average,
-		(5.0 * bs.runs_conceded / NULLIF(bs.balls_bowled, 0)) AS economyRate,
+		(6.0 * bs.runs_conceded / NULLIF(bs.balls_bowled, 0)) AS economyRate,
 		r.id AS roster_id,
 		r.tricode AS roster_tricode
     FROM bowling_stats bs
@@ -210,7 +212,7 @@ public interface StatLineMapper {
 			p.id AS player_id,
 			p.name AS player_name,
 			p.nickname AS player_nickname,
-			(5.0 * bs.runs_conceded / NULLIF(bs.balls_bowled, 0)) AS stat
+			(6.0 * bs.runs_conceded / NULLIF(bs.balls_bowled, 0)) AS stat
 		FROM bowling_stats bs
 		JOIN players p ON bs.bowler_id = p.id
 		WHERE bs.tournament_edition_id = #{tId}
@@ -435,7 +437,7 @@ public interface StatLineMapper {
         	SUM(bs.wides) AS wides,
         	SUM(bs.no_balls) AS no_balls,
 			(1.0 * SUM(bs.runs_conceded) / NULLIF(SUM(bs.wickets), 0)) AS average,
-			(5.0 * SUM(bs.runs_conceded) / NULLIF(SUM(bs.balls_bowled), 0)) AS economyRate,
+			(6.0 * SUM(bs.runs_conceded) / NULLIF(SUM(bs.balls_bowled), 0)) AS economyRate,
 			bbp.wicket_count AS best_wickets,
 			bbp.runs_conceded AS best_runs,
 			t.id AS tournament_id,
@@ -470,6 +472,8 @@ public interface StatLineMapper {
 				bs.dismissals AS dismissals,
 				bp.runs AS best_runs,
 				bp.is_dismissed AS best_is_dismissed,
+				bs.fifties AS fifties,
+				bs.centuries AS centuries,
 
 				100.0 * bs.runs
 					/ NULLIF(bs.balls_faced, 0) AS strike_rate,
@@ -500,6 +504,8 @@ public interface StatLineMapper {
 				SUM(fours) AS fours,
 				SUM(sixes) AS sixes,
 				SUM(dismissals) AS dismissals,
+				SUM(fifties) AS fifties,
+				SUM(centuries) AS centuries,
 
 				100.0 * SUM(runs)
 					/ NULLIF(SUM(balls_faced), 0) AS strike_rate,
@@ -542,6 +548,8 @@ public interface StatLineMapper {
 			ss.dismissals,
 			ss.strike_rate,
 			ss.average,
+			ss.fifties,
+			ss.centuries,
 			
 			sb.runs AS best_runs,
 			sb.is_dismissed AS best_is_dismissed,
@@ -558,9 +566,10 @@ public interface StatLineMapper {
 			ts.fours AS tournament_fours,
 			ts.sixes AS tournament_sixes,
 			ts.dismissals AS tournament_dismissals,
+			ts.fifties AS tournament_fifties,
+			ts.centuries AS tournament_centuries,
 			ts.strike_rate AS tournament_strike_rate,
 			ts.average AS tournament_average,
-
 			ts.best_runs AS tournament_best_runs,
 			ts.best_is_dismissed AS tournament_best_is_dismissed
 		FROM season_stats ss
