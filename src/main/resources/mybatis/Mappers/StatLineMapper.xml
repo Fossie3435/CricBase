@@ -36,6 +36,8 @@
         <result property="dismissals" column="dismissals"/>
         <result property="strikeRate" column="strike_rate"/>
         <result property="average" column="average"/>
+		<result property="best.runs" column="best_runs"/>
+		<result property="best.isDismissed" column="best_is_dismissed"/>
     </resultMap>
 
     <!-- Tournament edition batting statistics -->
@@ -56,7 +58,9 @@
         <result property="sixes" column="tournament_sixes"/>
         <result property="dismissals" column="tournament_dismissals"/>
         <result property="strikeRate" column="tournament_strike_rate"/>
-        <result property="average" column="tournament_average"/>
+		<result property="average" column="tournament_average"/>
+		<result property="best.runs" column="tournament_best_runs"/>
+		<result property="best.isDismissed" column="tournament_best_is_dismissed"/>
     </resultMap>
 
     <!-- Season batting statistics with nested tournament editions -->

@@ -461,21 +461,23 @@ public interface StatLineMapper {
 				r.id AS roster_id,
 				r.tricode AS roster_tricode,
 
-				SUM(bs.runs) AS runs,
-				SUM(bs.balls_faced) AS balls_faced,
-				SUM(bs.matches) AS matches,
-				SUM(bs.innings) AS innings,
-				SUM(bs.fours) AS fours,
-				SUM(bs.sixes) AS sixes,
-				SUM(bs.dismissals) AS dismissals,
+				bs.runs AS runs,
+				bs.balls_faced AS balls_faced,
+				bs.matches AS matches,
+				bs.innings AS innings,
+				bs.fours AS fours,
+				bs.sixes AS sixes,
+				bs.dismissals AS dismissals,
+				bp.runs AS best_runs,
+				bp.is_dismissed AS best_is_dismissed,
 
-				100.0 * SUM(bs.runs)
-					/ NULLIF(SUM(bs.balls_faced), 0) AS strike_rate,
+				100.0 * bs.runs
+					/ NULLIF(bs.balls_faced, 0) AS strike_rate,
 
 				COALESCE(
-					1.0 * SUM(bs.runs)
-						/ NULLIF(SUM(bs.dismissals), 0),
-					SUM(bs.runs)
+					1.0 * bs.runs
+						/ NULLIF(bs.dismissals, 0),
+					bs.runs
 				) AS average
 
 			FROM batting_stats bs
@@ -483,14 +485,10 @@ public interface StatLineMapper {
 				ON te.id = bs.tournament_edition_id
 			JOIN players_rosters pr ON pr.player_id = bs.batter_id 
 			JOIN rosters r ON pr.roster_id = r.id AND r.tournament_edition_id = te.id
+			JOIN batting_performances bp
+				ON bs.best = bp.id
 
 			WHERE bs.batter_id = #{playerId}
-
-			GROUP BY
-				te.season,
-				te.id,
-				r.id,
-    			r.tricode
 		),	season_stats AS (
 			SELECT
 				season,
@@ -517,8 +515,21 @@ public interface StatLineMapper {
 			
 			WHERE bs.batter_id = #{playerId}
 			GROUP BY season
+		), best_performance AS (
+			SELECT 
+				bs.tournament_edition_id,
+				te.season,
+				bp.*,
+			RANK() OVER (
+            	PARTITION BY te.season 
+            	ORDER BY bp.runs DESC, bp.is_dismissed ASC
+        	) AS rank 
+			FROM 
+				batting_stats bs
+			JOIN batting_performances bp ON bs.best = bp.id
+			JOIN tournament_editions te ON bs.tournament_edition_id = te.id
+			WHERE bs.batter_id = #{playerId}
 		)
-
 		SELECT
 			ss.season,
 
@@ -531,6 +542,9 @@ public interface StatLineMapper {
 			ss.dismissals,
 			ss.strike_rate,
 			ss.average,
+			
+			sb.runs AS best_runs,
+			sb.is_dismissed AS best_is_dismissed,
 
 			ts.tournament_edition_id,
 			ts.tournament_edition_name,
@@ -545,12 +559,16 @@ public interface StatLineMapper {
 			ts.sixes AS tournament_sixes,
 			ts.dismissals AS tournament_dismissals,
 			ts.strike_rate AS tournament_strike_rate,
-			ts.average AS tournament_average
+			ts.average AS tournament_average,
 
+			ts.best_runs AS tournament_best_runs,
+			ts.best_is_dismissed AS tournament_best_is_dismissed
 		FROM season_stats ss
+		LEFT JOIN best_performance sb
+			ON ss.season = sb.season
+			AND sb.rank = 1
 		JOIN tournament_stats ts
 			ON ts.season = ss.season
-
 		ORDER BY
 			ss.season ASC,
 			ts.tournament_edition_id ASC
