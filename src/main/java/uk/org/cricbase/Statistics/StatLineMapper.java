@@ -459,6 +459,7 @@ public interface StatLineMapper {
 				te.season,
 				te.id AS tournament_edition_id,
 				te.name AS tournament_edition_name,
+				te.dates AS tournament_edition_dates,
 
 				r.id AS roster_id,
 				r.tricode AS roster_tricode,
@@ -580,7 +581,7 @@ public interface StatLineMapper {
 			ON ts.season = ss.season
 		ORDER BY
 			ss.season ASC,
-			ts.tournament_edition_id ASC
+			lower (ts.tournament_edition_dates) ASC
 		""")
 	@ResultMap("seasonBattingStatsSummary")
     List<SeasonBattingStatsSummary> getSeasonBattingStatsSummary(@Param("playerId") String playerId);
