@@ -5,6 +5,6 @@ import java.util.List;
 public record CareerSummary (
 	List<SeasonBowlingStatsSummary> bowlingStats,
 	BowlingStatsSummary careerBowling,
-	List<SeasonBattingStatsSummary> battingStats,
+	List<YearBattingStatsSummary> battingStats,
 	BattingStatsSummary careerBatting
 ) {}

@@ -35,7 +35,7 @@ function BattingStatsBlock( {battingStats, careerBatting} : BattingStatProps) {
 			</colgroup>
 			<thead>
 				<tr>
-					<th>Season</th>
+					<th>Year</th>
 					<th>Events</th>
 					<th>Teams</th>
 					<th>Mat</th>
@@ -55,21 +55,21 @@ function BattingStatsBlock( {battingStats, careerBatting} : BattingStatProps) {
 
 			<tbody>
     {battingStats.map((stat) => {
-    const expanded = expandedSeasons.includes(stat.season);
+    const expanded = expandedSeasons.includes(stat.year);
 
     return (
-        <React.Fragment key={stat.season}>
+        <React.Fragment key={stat.year}>
             {/* Season summary row */}
             <tr
                 className="seasonRow"
-                onClick={() => toggleSeason(stat.season)}
+                onClick={() => toggleSeason(stat.year)}
             >
                 <td>
                     <div className="seasonCell">
 						<span className="expandIcon">
 							{expanded ? "▼" : "▶"}
 						</span>
-						<span>{stat.season}</span>
+						<span>{stat.year}</span>
 					</div>
                 </td>
                 <td>{stat.tournamentStats.length}</td>

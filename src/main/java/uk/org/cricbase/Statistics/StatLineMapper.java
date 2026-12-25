@@ -17,6 +17,7 @@ import uk.org.cricbase.Statistics.DTO.BowlingStatsSummary;
 import uk.org.cricbase.Statistics.DTO.SeasonBattingStatsSummary;
 import uk.org.cricbase.Statistics.DTO.SeasonBowlingStatsSummary;
 import uk.org.cricbase.Statistics.DTO.StatLeaderboardEntry;
+import uk.org.cricbase.Statistics.DTO.YearBattingStatsSummary;
 
 @Mapper
 public interface StatLineMapper {
@@ -757,4 +758,136 @@ public interface StatLineMapper {
 			bp.is_dismissed
 	""") 
     BattingStatsSummary getCareerBattingStats(@Param("playerId") String playerId);
+
+	@Select("""
+		WITH tournament_stats AS (
+			SELECT
+				LEFT(te.season, 4) AS season,
+				te.id AS tournament_edition_id,
+				te.name AS tournament_edition_name,
+				te.dates AS tournament_edition_dates,
+
+				r.id AS roster_id,
+				r.tricode AS roster_tricode,
+
+				bs.runs AS runs,
+				bs.balls_faced AS balls_faced,
+				bs.matches AS matches,
+				bs.innings AS innings,
+				bs.fours AS fours,
+				bs.sixes AS sixes,
+				bs.dismissals AS dismissals,
+				bp.runs AS best_runs,
+				bp.is_dismissed AS best_is_dismissed,
+				bs.fifties AS fifties,
+				bs.centuries AS centuries,
+
+				100.0 * bs.runs
+					/ NULLIF(bs.balls_faced, 0) AS strike_rate,
+
+				COALESCE(
+					1.0 * bs.runs
+						/ NULLIF(bs.dismissals, 0),
+					bs.runs
+				) AS average
+
+			FROM batting_stats bs
+			JOIN tournament_editions te
+				ON te.id = bs.tournament_edition_id
+			JOIN players_rosters pr ON pr.player_id = bs.batter_id 
+			JOIN rosters r ON pr.roster_id = r.id AND r.tournament_edition_id = te.id
+			JOIN batting_performances bp
+				ON bs.best = bp.id
+
+			WHERE bs.batter_id = #{playerId}
+		),	season_stats AS (
+			SELECT
+				LEFT(te.season, 4) AS season,
+
+				SUM(runs) AS runs,
+				SUM(balls_faced) AS balls_faced,
+				SUM(matches) AS matches,
+				SUM(innings) AS innings,
+				SUM(fours) AS fours,
+				SUM(sixes) AS sixes,
+				SUM(dismissals) AS dismissals,
+				SUM(fifties) AS fifties,
+				SUM(centuries) AS centuries,
+
+				100.0 * SUM(runs)
+					/ NULLIF(SUM(balls_faced), 0) AS strike_rate,
+
+				COALESCE(
+					1.0 * SUM(runs)
+						/ NULLIF(SUM(dismissals), 0),
+					SUM(runs)
+				) AS average
+
+			FROM batting_stats bs 
+			JOIN tournament_editions te ON bs.tournament_edition_id = te.id
+			
+			WHERE bs.batter_id = #{playerId}
+			GROUP BY LEFT(te.season, 4)
+		), best_performance AS (
+			SELECT 
+				bs.tournament_edition_id,
+				LEFT(te.season, 4) AS season,
+				bp.*,
+			RANK() OVER (
+            	PARTITION BY te.season 
+            	ORDER BY bp.runs DESC, bp.is_dismissed ASC
+        	) AS rank 
+			FROM 
+				batting_stats bs
+			JOIN batting_performances bp ON bs.best = bp.id
+			JOIN tournament_editions te ON bs.tournament_edition_id = te.id
+			WHERE bs.batter_id = #{playerId}
+		)
+		SELECT
+			ss.season AS year,
+
+			ss.runs,
+			ss.balls_faced,
+			ss.matches,
+			ss.innings,
+			ss.fours,
+			ss.sixes,
+			ss.dismissals,
+			ss.strike_rate,
+			ss.average,
+			ss.fifties,
+			ss.centuries,
+			
+			sb.runs AS best_runs,
+			sb.is_dismissed AS best_is_dismissed,
+
+			ts.tournament_edition_id,
+			ts.tournament_edition_name,
+			ts.roster_id,
+			ts.roster_tricode,
+
+			ts.runs AS tournament_runs,
+			ts.balls_faced AS tournament_balls_faced,
+			ts.matches AS tournament_matches,
+			ts.innings AS tournament_innings,
+			ts.fours AS tournament_fours,
+			ts.sixes AS tournament_sixes,
+			ts.dismissals AS tournament_dismissals,
+			ts.fifties AS tournament_fifties,
+			ts.centuries AS tournament_centuries,
+			ts.strike_rate AS tournament_strike_rate,
+			ts.average AS tournament_average,
+			ts.best_runs AS tournament_best_runs,
+			ts.best_is_dismissed AS tournament_best_is_dismissed
+		FROM season_stats ss
+		LEFT JOIN best_performance sb
+			ON ss.season = sb.season
+			AND sb.rank = 1
+		JOIN tournament_stats ts
+			ON ts.season = ss.season
+		ORDER BY
+			lower (ts.tournament_edition_dates) ASC
+		""")
+	@ResultMap("yearBattingStatsSummary")
+    List<YearBattingStatsSummary> getYearBattingStatsSummary(@Param("playerId") String playerId);
 }

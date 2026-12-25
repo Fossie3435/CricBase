@@ -15,7 +15,7 @@ export interface BattingLeaderboardEntry {
 }
 
 export interface BattingStatline {
-	season: string;
+	year: string;
 	tournamentStats: EventBattingStatline[];
 	matches: number;
 	innings: number;

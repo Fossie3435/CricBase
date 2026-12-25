@@ -80,6 +80,19 @@
 
     </resultMap>
 
+
+	<resultMap id="yearBattingStatsSummary"
+		type="uk.org.cricbase.Statistics.DTO.YearBattingStatsSummary"
+		extends="battingStatsSummary">
+		
+		<id property="year" column="year"/>
+
+        <collection property="tournamentStats"
+            resultMap="tournamentEditionBattingStatsSummary"
+		/> 
+
+	</resultMap>
+
 	<!-- Base bowling statistics -->
 	<resultMap id="bowlingStatsSummary"
 		type="uk.org.cricbase.Statistics.DTO.BowlingStatsSummary">
