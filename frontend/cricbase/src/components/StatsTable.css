@@ -1,13 +1,15 @@
 .stats-table {
     border-collapse: collapse;
-    width: 70%;
+    width: 75%;
+    table-layout: fixed;
 }
 
 .stats-table th,
 .stats-table td {
-    padding: 6px;
+    padding: 2px;
     border: 1px solid #ccc;
-    text-align: left;
+    text-align: center;
+    white-space: nowrap;
 }
 
 .stats-table th {
@@ -15,6 +17,7 @@
     background-color: #f2f2f2;
 }
 
+/* Season rows */
 .seasonRow {
     cursor: pointer;
 }
@@ -23,33 +26,63 @@
     background-color: #f0f0f0;
 }
 
-.expandedSeasonRow > td {
-    padding: 0;
+/* Event rows */
+.eventRow {
     background-color: #f8f8f8;
+    font-size: 0.9em;
 }
 
-.eventStatsTable {
-    width: 100%;
-    margin: 0;
-    border-collapse: collapse;
+.eventRow:hover {
+    background-color: #eeeeee;
 }
 
-.eventStatsTable th,
-.eventStatsTable td {
-    padding: 8px 12px;
+.eventRow td:first-child {
+    text-align: left;
+    padding-left: 25px;
 }
 
-.eventStatsTable tr {
-    background-color: transparent;
-}
-
+/* Event names */
 .eventName {
     display: inline-block;
-    padding-left: 25px;
 }
 
 .eventName::before {
     content: "↳";
     margin-right: 8px;
     color: #888;
+}
+
+/* Roster links */
+.eventRow a {
+    text-decoration: none;
+}
+
+.eventRow a:hover {
+    text-decoration: underline;
+}
+
+/* Career row */
+.careerBatting {
+    font-weight: bold;
+    background-color: #e8edf3;
+    border-top: 2px solid #888;
+}
+
+.careerLabel {
+    font-weight: bold;
+}
+
+.seasonCell {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.expandIcon {
+    width: 14px;
+    text-align: center;
+    font-size: 10px;
+    color: #666;
+    flex-shrink: 0;
 }

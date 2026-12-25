@@ -5,7 +5,7 @@
     "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="uk.org.cricbase.Statistics.StatLineMapper">
-	<resultMap id="bowlingLeaderboardEntry" type="uk.org.cricbase.Statistics.BowlingLeaderboardEntry"> 
+	<resultMap id="bowlingLeaderboardEntry" type="uk.org.cricbase.Statistics.DTO.BowlingLeaderboardEntry"> 
 		<association property="player" resultMap="playerResultTest"/> 
 		<association property="statLine" resultMap="bowlingStatsSummary"/> 
 	</resultMap>
@@ -17,7 +17,7 @@
 		<result property="nickname" column="player_nickname" />
 	</resultMap>
 
-	<resultMap id="battingLeaderboardEntry" type="uk.org.cricbase.Statistics.BattingLeaderboardEntry">
+	<resultMap id="battingLeaderboardEntry" type="uk.org.cricbase.Statistics.DTO.BattingLeaderboardEntry">
 		<association property="player" resultMap="playerResultTest"/>
 		<association property="statLine" resultMap="battingStatsSummary" />
 
@@ -26,7 +26,7 @@
 
     <!-- Base batting statistics -->
     <resultMap id="battingStatsSummary"
-        type="uk.org.cricbase.Statistics.BattingStatsSummary">
+        type="uk.org.cricbase.Statistics.DTO.BattingStatsSummary">
         <result property="matches" column="matches"/>
         <result property="innings" column="innings"/>
         <result property="runs" column="runs"/>
@@ -44,7 +44,7 @@
 
     <!-- Tournament edition batting statistics -->
     <resultMap id="tournamentEditionBattingStatsSummary"
-        type="uk.org.cricbase.Statistics.TournamentEditionBattingStatsSummary"
+        type="uk.org.cricbase.Statistics.DTO.TournamentEditionBattingStatsSummary"
         extends="battingStatsSummary">
 
         <id property="tournamentEditionId" column="tournament_edition_id"/>
@@ -69,7 +69,7 @@
 
     <!-- Season batting statistics with nested tournament editions -->
     <resultMap id="seasonBattingStatsSummary"
-        type="uk.org.cricbase.Statistics.SeasonBattingStatsSummary"
+        type="uk.org.cricbase.Statistics.DTO.SeasonBattingStatsSummary"
         extends="battingStatsSummary">
 
         <id property="season" column="season"/>
@@ -82,7 +82,7 @@
 
 	<!-- Base bowling statistics -->
 	<resultMap id="bowlingStatsSummary"
-		type="uk.org.cricbase.Statistics.BowlingStatsSummary">
+		type="uk.org.cricbase.Statistics.DTO.BowlingStatsSummary">
 
 		<result property="matches" column="matches"/>
 		<result property="innings" column="innings"/>
@@ -104,7 +104,7 @@
 
 	<!-- Tournament edition bowling statistics -->
 	<resultMap id="tournamentEditionBowlingStatsSummary"
-		type="uk.org.cricbase.Statistics.TournamentEditionBowlingStatsSummary"
+		type="uk.org.cricbase.Statistics.DTO.TournamentEditionBowlingStatsSummary"
 		extends="bowlingStatsSummary">
 
 		<id property="tournamentEditionId" column="tournament_edition_id"/>
@@ -132,7 +132,7 @@
 
 	<!-- Season bowling statistics with nested tournament editions -->
 	<resultMap id="seasonBowlingStatsSummary"
-		type="uk.org.cricbase.Statistics.SeasonBowlingStatsSummary"
+		type="uk.org.cricbase.Statistics.DTO.SeasonBowlingStatsSummary"
 		extends="bowlingStatsSummary">
 
 		<id property="season" column="season"/>

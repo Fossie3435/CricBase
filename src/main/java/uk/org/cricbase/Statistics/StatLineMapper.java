@@ -10,6 +10,14 @@ import org.apache.ibatis.annotations.ResultMap;
 import org.apache.ibatis.annotations.Results;
 import org.apache.ibatis.annotations.Select;
 
+import uk.org.cricbase.Statistics.DTO.BattingLeaderboardEntry;
+import uk.org.cricbase.Statistics.DTO.BattingStatsSummary;
+import uk.org.cricbase.Statistics.DTO.BowlingLeaderboardEntry;
+import uk.org.cricbase.Statistics.DTO.BowlingStatsSummary;
+import uk.org.cricbase.Statistics.DTO.SeasonBattingStatsSummary;
+import uk.org.cricbase.Statistics.DTO.SeasonBowlingStatsSummary;
+import uk.org.cricbase.Statistics.DTO.StatLeaderboardEntry;
+
 @Mapper
 public interface StatLineMapper {
 	@Select("""
@@ -706,4 +714,47 @@ public interface StatLineMapper {
 		""")
 	@ResultMap("seasonBowlingStatsSummary")
     List<SeasonBowlingStatsSummary> getSeasonBowlingStatsSummary(@Param("playerId") String playerId);
+	
+	@ResultMap("battingStatsSummary")
+	@Select(""" 
+		WITH best_performance AS (
+			SELECT 
+				bp.*,
+			RANK() OVER (
+            	ORDER BY bp.runs DESC, bp.is_dismissed ASC
+        	) AS rank 
+			FROM 
+				batting_stats bs
+			JOIN batting_performances bp ON bs.best = bp.id
+			JOIN tournament_editions te ON bs.tournament_edition_id = te.id
+			WHERE bs.batter_id = #{playerId}
+		)
+		SELECT
+			SUM(bs.matches) AS matches,
+			SUM(bs.innings) AS innings,
+			SUM(bs.runs) AS runs,
+			SUM(bs.balls_faced) AS balls_faced,
+			SUM(bs.fours) AS fours,
+			SUM(bs.sixes) AS sixes,
+			SUM(bs.centuries) AS centuries,
+			SUM(bs.fifties) AS fifties,
+			SUM(bs.dismissals) AS dismissals,
+			100.0 * SUM(bs.runs)
+				/ NULLIF(SUM(bs.balls_faced), 0) AS strike_rate,
+			COALESCE(
+				1.0 * SUM(bs.runs)
+					/ NULLIF(SUM(bs.dismissals), 0),
+				SUM(bs.runs)
+			) AS average,
+			bp.runs AS best_runs,
+			bp.is_dismissed AS best_is_dismissed
+		FROM batting_stats bs
+		JOIN best_performance bp
+			ON rank = 1
+		WHERE bs.batter_id = #{playerId}
+		GROUP BY
+			bp.runs,
+			bp.is_dismissed
+	""") 
+    BattingStatsSummary getCareerBattingStats(@Param("playerId") String playerId);
 }

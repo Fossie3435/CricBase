@@ -10,6 +10,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import uk.org.cricbase.Statistics.DTO.BattingLeaderboardEntry;
+import uk.org.cricbase.Statistics.DTO.BowlingLeaderboardEntry;
+import uk.org.cricbase.Statistics.DTO.CareerSummary;
+import uk.org.cricbase.Statistics.DTO.StatLeaderboard;
+
 @RestController
 @RequestMapping("/stats")
 public class StatsController {

@@ -1,4 +1,4 @@
-package uk.org.cricbase.Statistics;
+package uk.org.cricbase.Statistics.DTO;
 
 import uk.org.cricbase.BowlingPerformance.BowlingPerformanceSummary;
 

@@ -3,8 +3,10 @@ import { Player } from "./Player";
 import {TournamentEdition } from "./Tournament"
 
 export interface CombinedStats {
-	battingStats: BattingStatline[]
-	bowlingStats: BowlingStatline[]
+	battingStats: BattingStatline[];
+	careerBatting: BattingStatline;
+	bowlingStats: BowlingStatline[];
+	carerBowling: BowlingStatline;
 }
 
 export interface BattingLeaderboardEntry {

@@ -1,12 +1,12 @@
-package uk.org.cricbase.Statistics;
+package uk.org.cricbase.Statistics.DTO;
 
 import java.util.List;
 
-public class SeasonBattingStatsSummary extends BattingStatsSummary {
+public class SeasonBowlingStatsSummary extends BowlingStatsSummary {
 	String season;
 	List<TournamentEditionBattingStatsSummary> tournamentStats;
 
-	public SeasonBattingStatsSummary() {
+	public SeasonBowlingStatsSummary() {
 		super();
 	}
 

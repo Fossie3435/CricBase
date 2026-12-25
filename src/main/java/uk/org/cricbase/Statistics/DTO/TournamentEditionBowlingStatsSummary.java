@@ -1,12 +1,12 @@
-package uk.org.cricbase.Statistics;
+package uk.org.cricbase.Statistics.DTO;
 
-public class TournamentEditionBattingStatsSummary extends BattingStatsSummary {
+public class TournamentEditionBowlingStatsSummary extends BowlingStatsSummary {
 	private long tournamentEditionId;
 	private String tournamentEditionName;
 	private String rosterTricode;
 	private long rosterId;
 
-	public TournamentEditionBattingStatsSummary() {
+	public TournamentEditionBowlingStatsSummary() {
 		super();
 	}
 

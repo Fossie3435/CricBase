@@ -25,7 +25,7 @@ function PlayerStatsBlock({ id }: PlayerStatsBlockProps ){
 	}
 	return (
 		<div className="stats">
-			<BattingStatsBlock battingStats={stats.battingStats} />
+			<BattingStatsBlock battingStats={stats.battingStats } careerBatting={stats.careerBatting} />
 			<BowlingStatsBlock bowlingStats={stats.bowlingStats} />
 		</div>
 	)
