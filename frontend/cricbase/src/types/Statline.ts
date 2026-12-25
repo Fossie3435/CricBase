@@ -55,7 +55,26 @@ export interface BowlingLeaderboardEntry {
 }
 
 export interface BowlingStatline {
-	tournament: TournamentEdition;
+	season: string;
+	tournamentStats: EventBowlingStatline[];
+	matches: number;
+	innings: number;
+	ballsBowled: number;
+	runsConceded: number;
+	wickets: number;
+	maidens: number;
+	foursConceded: number;
+	sixesConceded: number;
+	wides: number;
+	noBalls: number;
+	economyRate: number;
+	average: number;
+	best: BowlingPerformanceSummary;
+}
+
+export interface EventBowlingStatline {
+	tournamentEditionId: number;
+	tournamentEditionName: string;
 	rosterTricode: string;
 	rosterId: number;
 	matches: number;

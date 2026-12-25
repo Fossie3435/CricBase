@@ -98,30 +98,7 @@ public interface StatLineMapper {
 	AND r.tournament_edition_id = bs.tournament_edition_id
 	ORDER BY lower(te.dates)
     """)
-@Results(id = "bowlingStatsSummary", value = {
-    @Result(property = "matches", column = "matches"),
-    @Result(property = "innings", column = "innings"),
-    @Result(property = "ballsBowled", column = "balls_bowled"),
-    @Result(property = "runsConceded", column = "runs_conceded"),
-    @Result(property = "wickets", column = "wickets"),
-    @Result(property = "maidens", column = "maidens"),
-    @Result(property = "foursConceded", column = "fours_conceded"),
-	@Result(property = "sixesConceded", column = "sixes_conceded"),
-    @Result(property = "wides", column = "wides"),
-    @Result(property = "noBalls", column = "no_balls"),
-	@Result(property = "average", column = "average"),
-	@Result(property = "economyRate", column = "economyRate"),
-    @Result(property = "tournament.id", column = "te_id"),
-    @Result(property = "tournament.name", column = "te_name"),
-    @Result(property = "tournament.start", column = "te_start"),
-    @Result(property = "tournament.end", column = "te_end"),
-    @Result(property = "tournament.edition", column = "te_edition"),
-	@Result(property = "tournament.season", column = "te_season"),
-	@Result(property = "best.wicketsTaken", column = "best_wickets"),
-	@Result(property = "best.runsConceded", column = "best_runs"),
-	@Result(property = "rosterTricode", column = "roster_tricode"),
-	@Result(property = "rosterId", column = "roster_id"),
-})
+	@ResultMap("bowlingStatsSummary") 
     List<BowlingStatsSummary> getBowlingStatsSummary(@Param("playerId") String playerId);
 
 	@Select("""
@@ -585,4 +562,148 @@ public interface StatLineMapper {
 		""")
 	@ResultMap("seasonBattingStatsSummary")
     List<SeasonBattingStatsSummary> getSeasonBattingStatsSummary(@Param("playerId") String playerId);
+
+	@Select("""
+		WITH tournament_stats AS (
+			SELECT
+				te.season,
+				te.id AS tournament_edition_id,
+				te.name AS tournament_edition_name,
+				te.dates AS tournament_edition_dates,
+
+				r.id AS roster_id,
+				r.tricode AS roster_tricode,
+
+				bs.runs_conceded AS runs_conceded,
+				bs.balls_bowled AS balls_bowled,
+				bs.matches AS matches,
+				bs.innings AS innings,
+				bs.wickets AS wickets,
+				bs.maidens AS maidens,
+				bs.fours_conceded AS fours_conceded,
+				bs.sixes_conceded AS sixes_conceded,
+				bs.wides AS wides,
+				bs.no_balls AS no_balls,
+
+				bp.wicket_count AS best_wickets,
+				bp.runs_conceded AS best_runs,
+
+				(1.0 * bs.runs_conceded
+					/ NULLIF(bs.wickets, 0)) AS average,
+
+				(6.0 * bs.runs_conceded
+					/ NULLIF(bs.balls_bowled, 0)) AS economy_rate
+
+			FROM bowling_stats bs
+			JOIN tournament_editions te
+				ON te.id = bs.tournament_edition_id
+			JOIN players_rosters pr
+				ON pr.player_id = bs.bowler_id
+			JOIN rosters r
+				ON pr.roster_id = r.id
+				AND r.tournament_edition_id = te.id
+			JOIN bowling_performances bp
+				ON bs.best = bp.id
+
+			WHERE bs.bowler_id = #{playerId}
+		),
+		season_stats AS (
+			SELECT
+				te.season,
+
+				SUM(bs.runs_conceded) AS runs_conceded,
+				SUM(bs.balls_bowled) AS balls_bowled,
+				SUM(bs.matches) AS matches,
+				SUM(bs.innings) AS innings,
+				SUM(bs.wickets) AS wickets,
+				SUM(bs.maidens) AS maidens,
+				SUM(bs.fours_conceded) AS fours_conceded,
+				SUM(bs.sixes_conceded) AS sixes_conceded,
+				SUM(bs.wides) AS wides,
+				SUM(bs.no_balls) AS no_balls,
+
+				(1.0 * SUM(bs.runs_conceded)
+					/ NULLIF(SUM(bs.wickets), 0)) AS average,
+
+				(6.0 * SUM(bs.runs_conceded)
+					/ NULLIF(SUM(bs.balls_bowled), 0)) AS economy_rate
+
+			FROM bowling_stats bs
+			JOIN tournament_editions te
+				ON bs.tournament_edition_id = te.id
+
+			WHERE bs.bowler_id = #{playerId}
+			GROUP BY te.season
+		),
+		best_performance AS (
+			SELECT
+				bs.tournament_edition_id,
+				te.season,
+				bp.*,
+
+				RANK() OVER (
+					PARTITION BY te.season
+					ORDER BY bp.wicket_count DESC, bp.runs_conceded ASC
+				) AS rank
+
+			FROM bowling_stats bs
+			JOIN bowling_performances bp
+				ON bs.best = bp.id
+			JOIN tournament_editions te
+				ON bs.tournament_edition_id = te.id
+
+			WHERE bs.bowler_id = #{playerId}
+		)
+		SELECT
+			ss.season,
+
+			ss.runs_conceded,
+			ss.balls_bowled,
+			ss.matches,
+			ss.innings,
+			ss.wickets,
+			ss.maidens,
+			ss.fours_conceded,
+			ss.sixes_conceded,
+			ss.wides,
+			ss.no_balls,
+			ss.average,
+			ss.economy_rate,
+
+			sb.wicket_count AS best_wickets,
+			sb.runs_conceded AS best_runs,
+
+			ts.tournament_edition_id,
+			ts.tournament_edition_name,
+			ts.roster_id,
+			ts.roster_tricode,
+
+			ts.runs_conceded AS tournament_runs_conceded,
+			ts.balls_bowled AS tournament_balls_bowled,
+			ts.matches AS tournament_matches,
+			ts.innings AS tournament_innings,
+			ts.wickets AS tournament_wickets,
+			ts.maidens AS tournament_maidens,
+			ts.fours_conceded AS tournament_fours_conceded,
+			ts.sixes_conceded AS tournament_sixes_conceded,
+			ts.wides AS tournament_wides,
+			ts.no_balls AS tournament_no_balls,
+			ts.average AS tournament_average,
+			ts.economy_rate AS tournament_economy_rate,
+			ts.best_wickets AS tournament_best_wickets,
+			ts.best_runs AS tournament_best_runs
+
+		FROM season_stats ss
+		LEFT JOIN best_performance sb
+			ON ss.season = sb.season
+			AND sb.rank = 1
+		JOIN tournament_stats ts
+			ON ts.season = ss.season
+
+		ORDER BY
+			ss.season ASC,
+			lower(ts.tournament_edition_dates) ASC
+		""")
+	@ResultMap("seasonBowlingStatsSummary")
+    List<SeasonBowlingStatsSummary> getSeasonBowlingStatsSummary(@Param("playerId") String playerId);
 }

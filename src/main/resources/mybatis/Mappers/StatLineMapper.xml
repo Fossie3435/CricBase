@@ -80,4 +80,66 @@
 
     </resultMap>
 
+	<!-- Base bowling statistics -->
+	<resultMap id="bowlingStatsSummary"
+		type="uk.org.cricbase.Statistics.BowlingStatsSummary">
+
+		<result property="matches" column="matches"/>
+		<result property="innings" column="innings"/>
+		<result property="ballsBowled" column="balls_bowled"/>
+		<result property="runsConceded" column="runs_conceded"/>
+		<result property="wickets" column="wickets"/>
+		<result property="maidens" column="maidens"/>
+		<result property="foursConceded" column="fours_conceded"/>
+		<result property="sixesConceded" column="sixes_conceded"/>
+		<result property="wides" column="wides"/>
+		<result property="noBalls" column="no_balls"/>
+		<result property="average" column="average"/>
+		<result property="economyRate" column="economy_rate"/>
+
+		<result property="best.wicketsTaken" column="best_wickets"/>
+		<result property="best.runsConceded" column="best_runs"/>
+
+	</resultMap>
+
+	<!-- Tournament edition bowling statistics -->
+	<resultMap id="tournamentEditionBowlingStatsSummary"
+		type="uk.org.cricbase.Statistics.TournamentEditionBowlingStatsSummary"
+		extends="bowlingStatsSummary">
+
+		<id property="tournamentEditionId" column="tournament_edition_id"/>
+		<result property="tournamentEditionName" column="tournament_edition_name"/>
+		<result property="rosterId" column="roster_id"/>
+		<result property="rosterTricode" column="roster_tricode"/>
+
+		<result property="runsConceded" column="tournament_runs_conceded"/>
+		<result property="ballsBowled" column="tournament_balls_bowled"/>
+		<result property="matches" column="tournament_matches"/>
+		<result property="innings" column="tournament_innings"/>
+		<result property="wickets" column="tournament_wickets"/>
+		<result property="maidens" column="tournament_maidens"/>
+		<result property="foursConceded" column="tournament_fours_conceded"/>
+		<result property="sixesConceded" column="tournament_sixes_conceded"/>
+		<result property="wides" column="tournament_wides"/>
+		<result property="noBalls" column="tournament_no_balls"/>
+		<result property="average" column="tournament_average"/>
+		<result property="economyRate" column="tournament_economy_rate"/>
+
+		<result property="best.wicketsTaken" column="tournament_best_wickets"/>
+		<result property="best.runsConceded" column="tournament_best_runs"/>
+
+	</resultMap>
+
+	<!-- Season bowling statistics with nested tournament editions -->
+	<resultMap id="seasonBowlingStatsSummary"
+		type="uk.org.cricbase.Statistics.SeasonBowlingStatsSummary"
+		extends="bowlingStatsSummary">
+
+		<id property="season" column="season"/>
+
+		<collection property="tournamentStats"
+			resultMap="tournamentEditionBowlingStatsSummary"
+		/>
+
+	</resultMap>
 </mapper>
