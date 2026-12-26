@@ -1,6 +1,7 @@
 import { BowlingStatline } from "../types/Statline";
 import "./StatsTable.css";
 import { getShortBowlingPeformanceSummary } from '../utils/bowlingPerformance';
+import { calculateOvers } from "../utils/generalUtils";
 import { useState } from "react";
 import React from "react";
 
@@ -44,15 +45,12 @@ function BowlingStatsBlock({ bowlingStats, careerBowling }: BowlingStatProps) {
                         <th>Inn</th>
                         <th>Overs</th>
                         <th>Avg</th>
-                        <th>Economy</th>
                         <th>Wkts</th>
-                        <th>Runs</th>
-                        <th>Balls</th>
+                        <th>ER</th>
                         <th>Best</th>
-                        <th>Maidens</th>
-                        <th>4s</th>
-                        <th>Wd</th>
-                        <th>NB</th>
+                        <th>Ms</th>
+                        <th>Wds</th>
+                        <th>NBs</th>
                     </tr>
                 </thead>
 
@@ -79,15 +77,12 @@ function BowlingStatsBlock({ bowlingStats, careerBowling }: BowlingStatProps) {
                                     <td>{stat.tournamentStats.at(0)?.rosterTricode}</td>
                                     <td>{stat.matches}</td>
                                     <td>{stat.innings}</td>
-                                    <td>{(stat.ballsBowled / 6).toFixed(1)}</td>
+                                    <td>{calculateOvers(stat.ballsBowled, 6)}</td>
                                     <td>{stat.average.toFixed(2)}</td>
-                                    <td>{stat.economyRate.toFixed(2)}</td>
                                     <td>{stat.wickets}</td>
-                                    <td>{stat.runsConceded}</td>
-                                    <td>{stat.ballsBowled}</td>
+                                    <td>{stat.economyRate.toFixed(2)}</td>
                                     <td>{getShortBowlingPeformanceSummary(stat.best)}</td>
                                     <td>{stat.maidens}</td>
-                                    <td>{stat.foursConceded}</td>
                                     <td>{stat.wides}</td>
                                     <td>{stat.noBalls}</td>
                                 </tr>
@@ -110,15 +105,12 @@ function BowlingStatsBlock({ bowlingStats, careerBowling }: BowlingStatProps) {
                                         </td>
                                         <td>{event.matches}</td>
                                         <td>{event.innings}</td>
-                                        <td>{(event.ballsBowled / 6).toFixed(1)}</td>
+                                        <td>{calculateOvers(event.ballsBowled, 6)}</td>
                                         <td>{event.average.toFixed(2)}</td>
-                                        <td>{event.economyRate.toFixed(2)}</td>
                                         <td>{event.wickets}</td>
-                                        <td>{event.runsConceded}</td>
-                                        <td>{event.ballsBowled}</td>
+                                        <td>{event.economyRate.toFixed(2)}</td>
                                         <td>{getShortBowlingPeformanceSummary(event.best)}</td>
                                         <td>{event.maidens}</td>
-                                        <td>{event.foursConceded}</td>
                                         <td>{event.wides}</td>
                                         <td>{event.noBalls}</td>
                                     </tr>
@@ -134,15 +126,12 @@ function BowlingStatsBlock({ bowlingStats, careerBowling }: BowlingStatProps) {
                         </td>
                         <td>{careerBowling.matches}</td>
                         <td>{careerBowling.innings}</td>
-                        <td>{(careerBowling.ballsBowled / 6).toFixed(1)}</td>
+                        <td>{calculateOvers(careerBowling.ballsBowled, 6)}</td>
                         <td>{careerBowling.average.toFixed(2)}</td>
-                        <td>{careerBowling.economyRate.toFixed(2)}</td>
                         <td>{careerBowling.wickets}</td>
-                        <td>{careerBowling.runsConceded}</td>
-                        <td>{careerBowling.ballsBowled}</td>
+                        <td>{careerBowling.economyRate.toFixed(2)}</td>
                         <td>{getShortBowlingPeformanceSummary(careerBowling.best)}</td>
                         <td>{careerBowling.maidens}</td>
-                        <td>{careerBowling.foursConceded}</td>
                         <td>{careerBowling.wides}</td>
                         <td>{careerBowling.noBalls}</td>
                     </tr>
