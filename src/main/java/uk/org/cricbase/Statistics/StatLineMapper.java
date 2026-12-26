@@ -834,8 +834,8 @@ public interface StatLineMapper {
 				LEFT(te.season, 4) AS season,
 				bp.*,
 			RANK() OVER (
-            	PARTITION BY te.season 
-            	ORDER BY bp.runs DESC, bp.is_dismissed ASC
+            	PARTITION BY LEFT(te.season, 4)
+				ORDER BY bp.runs DESC, bp.is_dismissed ASC
         	) AS rank 
 			FROM 
 				batting_stats bs
