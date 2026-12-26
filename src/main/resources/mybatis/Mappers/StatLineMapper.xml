@@ -155,4 +155,17 @@
 		/>
 
 	</resultMap>
+
+	<!-- Year Bowling Stats -->
+	<resultMap id="yearBowlingStatsSummary"
+		type="uk.org.cricbase.Statistics.DTO.YearBowlingStatsSummary"
+		extends="bowlingStatsSummary">
+		
+		<id property="year" column="year"/>
+
+        <collection property="tournamentStats"
+            resultMap="tournamentEditionBowlingStatsSummary"
+		/> 
+
+	</resultMap>
 </mapper>

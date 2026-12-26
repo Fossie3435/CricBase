@@ -29,7 +29,6 @@ export interface BattingStatline {
 	best: BattingPerformanceSummary;
 	fifties: number;
 	centuries: number;
-
 }
 
 export interface EventBattingStatline {
@@ -57,7 +56,7 @@ export interface BowlingLeaderboardEntry {
 }
 
 export interface BowlingStatline {
-	season: string;
+	year: string;
 	tournamentStats: EventBowlingStatline[];
 	matches: number;
 	innings: number;

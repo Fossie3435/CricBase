@@ -5,10 +5,11 @@ import { useState } from "react";
 import React from "react";
 
 interface BowlingStatProps {
-    bowlingStats: BowlingStatline[]
+    bowlingStats: BowlingStatline[];
+    careerBowling: BowlingStatline;
 }
 
-function BowlingStatsBlock({ bowlingStats }: BowlingStatProps) {
+function BowlingStatsBlock({ bowlingStats, careerBowling }: BowlingStatProps) {
     const [expandedSeasons, setExpandedSeasons] = useState<string[]>([]);
 
     function toggleSeason(season: string) {
@@ -28,48 +29,62 @@ function BowlingStatsBlock({ bowlingStats }: BowlingStatProps) {
             <h2>Bowling</h2>
 
             <table className="stats-table">
+                <colgroup>
+                    <col style={{ width: "8%" }} />
+                    <col style={{ width: "10%" }} />
+                    <col span={12} />
+                </colgroup>
+
                 <thead>
                     <tr>
-                        <th>Season</th>
+                        <th>Year</th>
                         <th>Events</th>
                         <th>Teams</th>
-                        <th>Matches</th>
-                        <th>Innings</th>
+                        <th>Mat</th>
+                        <th>Inn</th>
+                        <th>Overs</th>
+                        <th>Avg</th>
                         <th>Economy</th>
-                        <th>Average</th>
-                        <th>Wickets</th>
-                        <th>Balls</th>
+                        <th>Wkts</th>
                         <th>Runs</th>
+                        <th>Balls</th>
                         <th>Best</th>
                         <th>Maidens</th>
                         <th>4s</th>
-                        <th>Wides</th>
-                        <th>No Balls</th>
+                        <th>Wd</th>
+                        <th>NB</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     {bowlingStats.map((stat) => {
-                        const expanded = expandedSeasons.includes(stat.season);
+                        const expanded = expandedSeasons.includes(stat.year);
 
                         return (
-                            <React.Fragment key={stat.season}>
+                            <React.Fragment key={stat.year}>
+                                {/* Season summary row */}
                                 <tr
                                     className="seasonRow"
-                                    onClick={() => toggleSeason(stat.season)}
+                                    onClick={() => toggleSeason(stat.year)}
                                 >
                                     <td>
-                                        {expanded ? "▼" : "▶"} {stat.season}
+                                        <div className="seasonCell">
+                                            <span className="expandIcon">
+                                                {expanded ? "▼" : "▶"}
+                                            </span>
+                                            <span>{stat.year}</span>
+                                        </div>
                                     </td>
                                     <td>{stat.tournamentStats.length}</td>
                                     <td>{stat.tournamentStats.at(0)?.rosterTricode}</td>
                                     <td>{stat.matches}</td>
                                     <td>{stat.innings}</td>
-                                    <td>{stat.economyRate.toFixed(2)}</td>
+                                    <td>{(stat.ballsBowled / 6).toFixed(1)}</td>
                                     <td>{stat.average.toFixed(2)}</td>
+                                    <td>{stat.economyRate.toFixed(2)}</td>
                                     <td>{stat.wickets}</td>
-                                    <td>{stat.ballsBowled}</td>
                                     <td>{stat.runsConceded}</td>
+                                    <td>{stat.ballsBowled}</td>
                                     <td>{getShortBowlingPeformanceSummary(stat.best)}</td>
                                     <td>{stat.maidens}</td>
                                     <td>{stat.foursConceded}</td>
@@ -77,64 +92,42 @@ function BowlingStatsBlock({ bowlingStats }: BowlingStatProps) {
                                     <td>{stat.noBalls}</td>
                                 </tr>
 
-                                {expanded && (
-                                    <tr className="expandedSeasonRow">
-                                        <td colSpan={15}>
-                                            <table className="stats-table eventStatsTable">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Event</th>
-                                                        <th>Team</th>
-                                                        <th>Matches</th>
-                                                        <th>Innings</th>
-                                                        <th>Economy</th>
-                                                        <th>Average</th>
-                                                        <th>Wickets</th>
-                                                        <th>Balls</th>
-                                                        <th>Runs</th>
-                                                        <th>Best</th>
-                                                        <th>Maidens</th>
-                                                        <th>4s</th>
-                                                        <th>Wides</th>
-                                                        <th>No Balls</th>
-                                                    </tr>
-                                                </thead>
-
-                                                <tbody>
-                                                    {stat.tournamentStats.map((event) => (
-                                                        <tr key={event.tournamentEditionId}>
-                                                            <td>
-                                                                <span className="eventName">
-                                                                    {event.tournamentEditionName}
-                                                                </span>
-                                                            </td>
-                                                            <td>
-                                                                <a href={`/rosters/${event.rosterId}`}>
-                                                                    {event.rosterTricode}
-                                                                </a>
-                                                            </td>
-                                                            <td>{event.matches}</td>
-                                                            <td>{event.innings}</td>
-                                                            <td>{event.economyRate.toFixed(2)}</td>
-                                                            <td>{event.average.toFixed(2)}</td>
-                                                            <td>{event.wickets}</td>
-                                                            <td>{event.ballsBowled}</td>
-                                                            <td>{event.runsConceded}</td>
-                                                            <td>{getShortBowlingPeformanceSummary(event.best)}</td>
-                                                            <td>{event.maidens}</td>
-                                                            <td>{event.foursConceded}</td>
-                                                            <td>{event.wides}</td>
-                                                            <td>{event.noBalls}</td>
-                                                        </tr>
-                                                    ))}
-                                                </tbody>
-                                            </table>
+                                {/* Event rows */}
+                                {expanded && stat.tournamentStats.map((event) => (
+                                    <tr
+                                        key={event.tournamentEditionId}
+                                        className="eventRow"
+                                    >
+                                        <td colSpan={2}>
+                                            <span className="eventName">
+                                                {event.tournamentEditionName}
+                                            </span>
                                         </td>
+                                        <td>
+                                            <a href={`/rosters/${event.rosterId}`}>
+                                                {event.rosterTricode}
+                                            </a>
+                                        </td>
+                                        <td>{event.matches}</td>
+                                        <td>{event.innings}</td>
+                                        <td>{(event.ballsBowled / 6).toFixed(1)}</td>
+                                        <td>{event.average.toFixed(2)}</td>
+                                        <td>{event.economyRate.toFixed(2)}</td>
+                                        <td>{event.wickets}</td>
+                                        <td>{event.runsConceded}</td>
+                                        <td>{event.ballsBowled}</td>
+                                        <td>{getShortBowlingPeformanceSummary(event.best)}</td>
+                                        <td>{event.maidens}</td>
+                                        <td>{event.foursConceded}</td>
+                                        <td>{event.wides}</td>
+                                        <td>{event.noBalls}</td>
                                     </tr>
-                                )}
+                                ))}
                             </React.Fragment>
                         );
                     })}
+
+
                 </tbody>
             </table>
         </div>

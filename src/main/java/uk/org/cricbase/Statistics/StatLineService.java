@@ -19,6 +19,7 @@ import uk.org.cricbase.Statistics.DTO.CareerSummary;
 import uk.org.cricbase.Statistics.DTO.SeasonBowlingStatsSummary;
 import uk.org.cricbase.Statistics.DTO.StatLeaderboard;
 import uk.org.cricbase.Statistics.DTO.YearBattingStatsSummary;
+import uk.org.cricbase.Statistics.DTO.YearBowlingStatsSummary;
 
 @Service
 public class StatLineService {
@@ -71,12 +72,10 @@ public class StatLineService {
 	}
 
     public CareerSummary getCareerStats(String playerId) {
-		//List<BattingStatsSummary> battingStats = this.statLineMapper.getBattingStatsSummary(playerId);
 		List<YearBattingStatsSummary> battingStats = this.statLineMapper.getYearBattingStatsSummary(playerId);
 		BattingStatsSummary careerBatting = this.statLineMapper.getCareerBattingStats(playerId);
 
-		//List<BowlingStatsSummary> bowlingStats = this.statLineMapper.getBowlingStatsSummary(playerId);
-		List<SeasonBowlingStatsSummary> bowlingStats = this.statLineMapper.getSeasonBowlingStatsSummary(playerId);
+		List<YearBowlingStatsSummary> bowlingStats = this.statLineMapper.getYearBowlingStatsSummary(playerId);
 		//BowlingStatsSummary careerBowling = this.statLineMapper.getCareerBowlingStats(playerId);
 
 		return new CareerSummary(bowlingStats, new BowlingStatsSummary(), battingStats, careerBatting);
