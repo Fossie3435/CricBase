@@ -107,18 +107,18 @@ public class MatchService {
 			//	return;
 			}
 		}
-		if(match.getMatchTypeNumber() != null) {
-			if (matchMapper.doesMatchExist(match.getMatchTypeNumber())) {
-				System.out.println("Match Exists!");
-				return;
-			}
-		}
-		insertMatch(match);
+		this.insertMatch(match)
 	}
 
 	
 	@Transactional
 	public boolean insertMatch(Match match) {
+		if(match.getMatchTypeNumber() != null) {
+			if (matchMapper.doesMatchExist(match.getMatchTypeNumber())) {
+				System.out.println("Match Exists!");
+				return false;
+			}
+		}
         matchMapper.insertMatch(match);
 
         Team teamOne = match.getTeamOne();
@@ -356,5 +356,12 @@ public class MatchService {
 		this.matchMapper.insertTeam(match.getTeamOne());
 		this.matchMapper.insertTeam(match.getTeamTwo());
 		
+    }
+
+    public void addNewMatchToTournamentEdition(String matchPath, TournamentEdition te) {
+		Match match = openNewMatchFromJson(new File(matchPath), null);
+		match.setTournament(te);
+		match.initRosters(rosterService);
+		this.insertMatch(match);
     }
 }

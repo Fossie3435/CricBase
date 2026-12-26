@@ -73,6 +73,12 @@ public class TournamentController {
 			.map(ResponseEntity::ok)
 			.orElse(ResponseEntity.notFound().build());
 	}
+
+	@PostMapping("/edition/{tournamentEditionId}")
+	public ResponseEntity<Void> addMatchToTournamentEdition(@PathVariable long tournamentEditionId, @RequestBody String matchPath) {
+		this.tournamentService.addMatchToEdition(tournamentEditionId, matchPath);
+		return ResponseEntity.ok().build();
+	}
 	
 	@GetMapping("/updatedates")
 	public ResponseEntity<Void> updateDates() {

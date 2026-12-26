@@ -95,18 +95,22 @@ public class TournamentService {
 		
 		this.activeTournaments.remove(tournament);
 
-		this.updateTournamentEditions(tournament);
+		this.updateTournamentEditionsInTournament(tournament);
         return tournament;
     }
 	
-	public void updateTournamentEditions(Tournament tournament) {
+	public void updateTournamentEditionsInTournament(Tournament tournament) {
 		for(TournamentEdition te : tournament.getEditions()) {
-			this.updateTournamentEditionDate(te.getId());
-			this.statLineService.calculateStatlines(te.getId());
-			for (Roster roster: te.getRosters()) {
-				rosterService.insertCappedPlayersOnRoster(roster.getId());
-			}
+			updateTournamentEdition(te);	
 		}
+	}
+
+	public void updateTournamentEdition(TournamentEdition te) {
+		this.updateTournamentEditionDate(te.getId());
+		this.statLineService.calculateStatlines(te.getId());		
+		for (Roster roster: te.getRosters()) {
+			rosterService.insertCappedPlayersOnRoster(roster.getId());
+		}	
 	}
 
 	public void insertEdition(TournamentEdition edition, Tournament tournament) {
@@ -295,7 +299,7 @@ public class TournamentService {
 			this.activeTournaments.remove(t);	
 			temp.add(te);
 			t.setEditions(temp);
-			this.updateTournamentEditions(t);
+			this.updateTournamentEditionsInTournament(t);
 		} else {
 			System.out.println("No tournament found!");
 		}
@@ -313,6 +317,12 @@ public class TournamentService {
 			for (Long id : tournamentEditionIds) {
 				this.rosterService.updatePlayersOnRosterByTournamentEditionId(id);
 			}
+    }
+
+    public void addMatchToEdition(long tournamentEditionId, String matchPath) {
+		TournamentEdition te = this.tournamentMapper.findTournamentEditionById(tournamentEditionId);
+		this.matchService.addNewMatchToTournamentEdition("src/main/resources/" + matchPath, te);
+		this.updateTournamentEdition(te);
     }
 
 

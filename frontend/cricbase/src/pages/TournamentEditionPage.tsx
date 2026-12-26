@@ -5,6 +5,7 @@ import MatchSummary from "../components/MatchSummary";
 import StatLeadersBlock from "../components/StatLeadersBlock";
 import PointsTable from "../components/PointsTable";
 import "../components/TournamentEdition.css";
+import TournamentEditionMatchCreator from "../admin-pages/TournamentEditionMatchCreator";
 
 function TournamentEditionPage() {
 	const [edition, setEdition] = useState<DetailedTournamentEdition | null>(null)
@@ -52,6 +53,7 @@ function TournamentEditionPage() {
 					<StatLeadersBlock id={id} type="editions" />
 				</div>
 			</div>
+			<TournamentEditionMatchCreator id={id} />
 		</div>
 	)
 }
