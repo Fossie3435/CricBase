@@ -62,7 +62,7 @@
 }
 
 /* Career row */
-.careerBatting {
+.careerBatting, .careerBowling {
     font-weight: bold;
     background-color: #e8edf3;
     border-top: 2px solid #888;

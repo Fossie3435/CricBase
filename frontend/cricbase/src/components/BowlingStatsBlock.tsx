@@ -127,7 +127,25 @@ function BowlingStatsBlock({ bowlingStats, careerBowling }: BowlingStatProps) {
                         );
                     })}
 
-
+                    {/* Career summary */}
+                    <tr className="careerBowling">
+                        <td colSpan={3}>
+                            <span className="careerLabel">Career</span>
+                        </td>
+                        <td>{careerBowling.matches}</td>
+                        <td>{careerBowling.innings}</td>
+                        <td>{(careerBowling.ballsBowled / 6).toFixed(1)}</td>
+                        <td>{careerBowling.average.toFixed(2)}</td>
+                        <td>{careerBowling.economyRate.toFixed(2)}</td>
+                        <td>{careerBowling.wickets}</td>
+                        <td>{careerBowling.runsConceded}</td>
+                        <td>{careerBowling.ballsBowled}</td>
+                        <td>{getShortBowlingPeformanceSummary(careerBowling.best)}</td>
+                        <td>{careerBowling.maidens}</td>
+                        <td>{careerBowling.foursConceded}</td>
+                        <td>{careerBowling.wides}</td>
+                        <td>{careerBowling.noBalls}</td>
+                    </tr>
                 </tbody>
             </table>
         </div>

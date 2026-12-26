@@ -1034,4 +1034,53 @@ public interface StatLineMapper {
 	""")
 	@ResultMap("yearBowlingStatsSummary")
     List<YearBowlingStatsSummary> getYearBowlingStatsSummary(@Param("playerId") String playerId);
+
+	@ResultMap("bowlingStatsSummary")
+	@Select("""
+		WITH best_performance AS (
+			SELECT
+				bp.*,
+				RANK() OVER (
+					ORDER BY bp.wicket_count DESC, bp.runs_conceded ASC
+				) AS rank
+			FROM bowling_stats bs
+			JOIN bowling_performances bp
+				ON bs.best = bp.id
+			JOIN tournament_editions te
+				ON bs.tournament_edition_id = te.id
+			WHERE bs.bowler_id = #{playerId}
+		)
+		SELECT
+			SUM(bs.matches) AS matches,
+			SUM(bs.innings) AS innings,
+			SUM(bs.runs_conceded) AS runs_conceded,
+			SUM(bs.balls_bowled) AS balls_bowled,
+			SUM(bs.wickets) AS wickets,
+			SUM(bs.maidens) AS maidens,
+			SUM(bs.fours_conceded) AS fours_conceded,
+			SUM(bs.sixes_conceded) AS sixes_conceded,
+			SUM(bs.wides) AS wides,
+			SUM(bs.no_balls) AS no_balls,
+
+			COALESCE(
+				1.0 * SUM(bs.runs_conceded)
+					/ NULLIF(SUM(bs.wickets), 0),
+				SUM(bs.runs_conceded)
+			) AS average,
+
+			6.0 * SUM(bs.runs_conceded)
+				/ NULLIF(SUM(bs.balls_bowled), 0) AS economy_rate,
+
+			bp.wicket_count AS best_wickets,
+			bp.runs_conceded AS best_runs
+
+		FROM bowling_stats bs
+		JOIN best_performance bp
+			ON bp.rank = 1
+		WHERE bs.bowler_id = #{playerId}
+		GROUP BY
+			bp.wicket_count,
+			bp.runs_conceded
+	""")
+    BowlingStatsSummary getCareerBowlingStats(String playerId);
 }

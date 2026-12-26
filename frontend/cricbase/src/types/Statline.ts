@@ -6,7 +6,7 @@ export interface CombinedStats {
 	battingStats: BattingStatline[];
 	careerBatting: BattingStatline;
 	bowlingStats: BowlingStatline[];
-	carerBowling: BowlingStatline;
+	careerBowling: BowlingStatline;
 }
 
 export interface BattingLeaderboardEntry {
