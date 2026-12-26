@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { Tournament } from "../types/Tournament";
 import TournamentEditionSearchButton from "../components/TournamentEditionSearchButton";
 import StatLeadersBlock from "../components/StatLeadersBlock";
+import TournamentEditionCreator from "../admin-pages/TournamentEditionCreator";
 
 function TournamentPage() {
 	const { id } = useParams();
@@ -36,6 +37,7 @@ function TournamentPage() {
 			<div className="leaderList">
 				<StatLeadersBlock id={id} type="tournaments"/>
 			</div>
+			<TournamentEditionCreator tournamentId={tournament.id} />
 		</div>
 	)
 }

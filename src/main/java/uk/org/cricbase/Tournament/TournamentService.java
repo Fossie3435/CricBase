@@ -83,11 +83,7 @@ public class TournamentService {
         try {
             this.tournamentMapper.insertTournament(tournament);
             for(TournamentEdition edition : tournament.getEditions()) {
-                this.tournamentMapper.insertEdition(edition, tournament.getId());
-				for(Roster r : edition.getRosters()) {
-					r.setTournament(edition);
-					this.rosterService.insertRoster(r);
-				}
+            	this.insertEdition(edition, tournament); 
             }
         } catch(DuplicateKeyException e) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "tournament already exists");
@@ -99,6 +95,11 @@ public class TournamentService {
 		
 		this.activeTournaments.remove(tournament);
 
+		this.updateTournamentEditions(tournament);
+        return tournament;
+    }
+	
+	public void updateTournamentEditions(Tournament tournament) {
 		for(TournamentEdition te : tournament.getEditions()) {
 			this.updateTournamentEditionDate(te.getId());
 			this.statLineService.calculateStatlines(te.getId());
@@ -106,8 +107,15 @@ public class TournamentService {
 				rosterService.insertCappedPlayersOnRoster(roster.getId());
 			}
 		}
-        return tournament;
-    }
+	}
+
+	public void insertEdition(TournamentEdition edition, Tournament tournament) {
+		this.tournamentMapper.insertEdition(edition, tournament.getId());
+				for(Roster r : edition.getRosters()) {
+					r.setTournament(edition);
+					this.rosterService.insertRoster(r);
+				}
+	}
 
     public void addMatchesThroughAlias(TournamentEditionAlias request) {
 		this.aliasedTournaments.put(request.alias(), request);	
@@ -141,7 +149,10 @@ public class TournamentService {
 		}
 		
 		try {
-			this.tournamentMapper.insertEdition(tournament, tournament.getTournamentId());
+			Tournament t = this.findTournamentById(tournament.getTournamentId()).orElse(null);
+			if(t != null) {
+				this.insertEdition(tournament, t);
+			}
 		} catch (DuplicateKeyException e) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "edition already exists");
 		}
@@ -271,7 +282,31 @@ public class TournamentService {
 	public Optional<Tournament> findTournamentById(long tournamentId) {
 		return this.tournamentMapper.findTournamentById( tournamentId);
 	}
+	
+	public void addMatchesToEdition(TournamentEdition te, String folderName) {
+		Tournament t = this.findTournamentById(te.getTournamentId()).orElse(null);
+		if (t != null) {
+			var temp = t.getEditions();
+			t.setEditions(List.of(te));
+			this.activeTournaments.add(t);
 
+			this.matchService.addNewMatchFolder("src/main/resources/" + folderName, this);
+			
+			this.activeTournaments.remove(t);	
+			temp.add(te);
+			t.setEditions(temp);
+			this.updateTournamentEditions(t);
+		} else {
+			System.out.println("No tournament found!");
+		}
+	}
+
+    public void updateAllStats() {
+		List<Long> tournamentIds = this.tournamentMapper.findAllTournamentEditionIds();
+		for (Long id : tournamentIds) {
+			this.statLineService.calculateStatlines(id);
+		}
+    }
 
 
 }

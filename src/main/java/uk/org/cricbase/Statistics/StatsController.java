@@ -33,11 +33,6 @@ public class StatsController {
 		return ResponseEntity.ok(this.statlineService.getCareerStats(playerId));
 	}	
 
-	@GetMapping("/test")
-	public void test() {
-		this.statlineService.calculateStatlinesForPlayer(5, "1f1b4c89");
-	}
-
 	@GetMapping("/editions/{editionId}/leaders")
 	public ResponseEntity<List<StatLeaderboard>> getTournamentEditionStatLeaderboards(@PathVariable long editionId) {
 		return ResponseEntity.ok(this.statlineService.getStatLeadersForTournamentEdition(editionId));

@@ -30,9 +30,21 @@ public class TournamentController {
     
     @PostMapping("/edition")
     public ResponseEntity<Void> addNewEdition(@RequestBody TournamentEditionCreateRequest request) {
-        this.tournamentService.createTournamentEdition(request);
+        TournamentEdition te = this.tournamentService.createTournamentEdition(request);
+		this.tournamentService.addMatchesToEdition(te, "test");
         return ResponseEntity.ok().build();
     }
+
+	@GetMapping("/{tournamentId}/update")
+	public ResponseEntity<Void> updateTournamentEdition(@PathVariable long tournamentId) {
+		Tournament t = this.tournamentService.findTournamentById(tournamentId).orElse(null);
+		if(t != null) {
+			this.tournamentService.updateTournamentEditions(t);
+		}
+		return ResponseEntity.ok().build();
+	}
+
+
 
 	@PostMapping("/edition/alias")
 	public ResponseEntity<Void> addEditionAlias(@RequestBody TournamentEditionAlias request) {
@@ -84,6 +96,12 @@ public class TournamentController {
 	@GetMapping("/updatepoints")
 	public ResponseEntity<Void> updateAllPoints() {
 		tournamentService.updateAllPoints();
+		return ResponseEntity.ok().build();
+	}
+
+	@GetMapping("/updatestats")
+		public ResponseEntity<Void> updateAllStats() {
+		tournamentService.updateAllStats();
 		return ResponseEntity.ok().build();
 	}
 }

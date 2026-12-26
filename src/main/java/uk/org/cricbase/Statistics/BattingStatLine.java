@@ -97,9 +97,9 @@ public class BattingStatLine {
 		if(bp.isDismissed()) {
 			this.dismissals++;
 		}
-		if(bp.getRuns() > 100) {
+		if(bp.getRuns() >= 100) {
 			this.centuries++; 
-		} else if (bp.getRuns() > 50) {
+		} else if (bp.getRuns() >= 50) {
 			this.fifties++;
 		}
 	}

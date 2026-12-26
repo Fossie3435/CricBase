@@ -39,8 +39,8 @@ public class MatchController {
     
     @GetMapping("/test")
     public ResponseEntity<Void> testMatch() {
-        long matchId = 1496571;
-        matchService.addNewMatch(new File("src/main/resources/" + matchId + ".json"), null );
+        long matchId = 1322356;
+        matchService.addNewMatch(new File("src/main/resources/test/" + matchId + ".json"), null );
 
         return ResponseEntity.accepted().build();
     }

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import uk.org.cricbase.Roster.Roster;
+import uk.org.cricbase.Roster.DTO.RosterCreateRequest;
 
 /**
  *
@@ -46,11 +47,14 @@ public class TournamentEdition {
     
     public TournamentEdition(TournamentEditionCreateRequest request) {
         this.name = request.name();
-        this.edition = request.editionNumber();
+		if (request.editionNumber() != null) {
+        	this.edition = request.editionNumber().intValue();
+		}
         this.start = request.start();
         this.end = request.end();
         this.tournamentId = request.tournamentId();
 		this.season = request.season();
+		this.rosters = request.getRosters();
     }
 
     public TournamentEdition(long id) {
