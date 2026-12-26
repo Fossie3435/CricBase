@@ -107,7 +107,7 @@ public class MatchService {
 			//	return;
 			}
 		}
-		this.insertMatch(match)
+		this.insertMatch(match);
 	}
 
 	
