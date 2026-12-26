@@ -16,6 +16,8 @@ public class BowlingStatsSummary {
 	private BowlingPerformanceSummary best;
 	private float economyRate;
 	private float average;
+	private int fiveWicketHauls;
+	private int tenWicketHauls;
 
 	public BowlingStatsSummary() {
 	}
@@ -122,5 +124,21 @@ public class BowlingStatsSummary {
 
 	public void setBest(BowlingPerformanceSummary best) {
 		this.best = best;
+	}
+
+	public int getFiveWicketHauls() {
+		return fiveWicketHauls;
+	}
+
+	public void setFiveWicketHauls(int fiveWicketHauls) {
+		this.fiveWicketHauls = fiveWicketHauls;
+	}
+
+	public int getTenWicketHauls() {
+		return tenWicketHauls;
+	}
+
+	public void setTenWicketHauls(int tenWicketHauls) {
+		this.tenWicketHauls = tenWicketHauls;
 	}
 }

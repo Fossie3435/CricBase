@@ -67,6 +67,7 @@ public class StatLineService {
 			}
 			bowlingStatLine.setMatches(matches);
 			bowlingStatLine.setBest(this.bowlingPerformanceMapper.getBestBowlingPerformanceByTournamentEditionIdAndPlayerId(tournamentEditionId, playerId));
+			bowlingStatLine.setTenWicketHauls(this.bowlingPerformanceMapper.getTenWicketHaulCountByTournamentEditionIdAndPlayerId(tournamentEditionId, playerId));
 			this.statLineMapper.insertOrUpdateBowlingStats(bowlingStatLine);	
 		}
 	}

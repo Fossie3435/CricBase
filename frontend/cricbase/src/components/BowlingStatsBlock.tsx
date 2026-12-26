@@ -51,6 +51,8 @@ function BowlingStatsBlock({ bowlingStats, careerBowling }: BowlingStatProps) {
                         <th>Ms</th>
                         <th>Wds</th>
                         <th>NBs</th>
+						<th>5ws</th>
+						<th>10ws</th>
                     </tr>
                 </thead>
 
@@ -85,6 +87,8 @@ function BowlingStatsBlock({ bowlingStats, careerBowling }: BowlingStatProps) {
                                     <td>{stat.maidens}</td>
                                     <td>{stat.wides}</td>
                                     <td>{stat.noBalls}</td>
+									<td>{stat.fiveWicketHauls}</td>
+									<td>{stat.tenWicketHauls}</td>
                                 </tr>
 
                                 {/* Event rows */}
@@ -113,6 +117,8 @@ function BowlingStatsBlock({ bowlingStats, careerBowling }: BowlingStatProps) {
                                         <td>{event.maidens}</td>
                                         <td>{event.wides}</td>
                                         <td>{event.noBalls}</td>
+										<td>{event.fiveWicketHauls}</td>
+										<td>{event.tenWicketHauls}</td>
                                     </tr>
                                 ))}
                             </React.Fragment>
@@ -134,6 +140,8 @@ function BowlingStatsBlock({ bowlingStats, careerBowling }: BowlingStatProps) {
                         <td>{careerBowling.maidens}</td>
                         <td>{careerBowling.wides}</td>
                         <td>{careerBowling.noBalls}</td>
+						<td>{careerBowling.fiveWicketHauls}</td>
+						<td>{careerBowling.tenWicketHauls}</td>
                     </tr>
                 </tbody>
             </table>

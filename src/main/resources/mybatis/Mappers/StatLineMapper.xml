@@ -110,6 +110,9 @@
 		<result property="average" column="average"/>
 		<result property="economyRate" column="economy_rate"/>
 
+		<result property="fiveWicketHauls" column="five_wicket_hauls"/>
+		<result property="tenWicketHauls" column="ten_wicket_hauls"/>
+
 		<result property="best.wicketsTaken" column="best_wickets"/>
 		<result property="best.runsConceded" column="best_runs"/>
 
@@ -138,6 +141,8 @@
 		<result property="average" column="tournament_average"/>
 		<result property="economyRate" column="tournament_economy_rate"/>
 
+		<result property="fiveWicketHauls" column="tournament_five_wicket_hauls"/>
+		<result property="tenWicketHauls" column="tournament_ten_wicket_hauls"/>
 		<result property="best.wicketsTaken" column="tournament_best_wickets"/>
 		<result property="best.runsConceded" column="tournament_best_runs"/>
 

@@ -18,6 +18,8 @@ public class BowlingStatLine {
 	private int foursConceded;
 	private int sixesConceded;
 	private BowlingPerformance best;
+	private int fiveWicketHauls;
+	private int tenWicketHauls;
 
 	public BowlingStatLine(String playerId, long tournamentEditionId) {
 		this.bowlerId = playerId;
@@ -32,6 +34,8 @@ public class BowlingStatLine {
 		this.wides = 0;
 		this.foursConceded = 0;
 		this.sixesConceded = 0;
+		this.fiveWicketHauls = 0;
+		this.tenWicketHauls = 0;
 	}
 
 	public int getMatches() {
@@ -132,6 +136,10 @@ public class BowlingStatLine {
 		this.sixesConceded += bp.getSixesConceded();
 		this.noBalls += bp.getNoballs();
 		this.wides += bp.getWides();
+
+		if (bp.getWicketsTaken() >= 5) {
+			this.fiveWicketHauls++;
+		}
     }
 
 	public String getBowlerId() {
@@ -148,5 +156,21 @@ public class BowlingStatLine {
 
 	public void setBest(BowlingPerformance best) {
 		this.best = best;
+	}
+
+	public int getFiveWicketHauls() {
+		return fiveWicketHauls;
+	}
+
+	public void setFiveWicketHauls(int fiveWicketHauls) {
+		this.fiveWicketHauls = fiveWicketHauls;
+	}
+
+	public int getTenWicketHauls() {
+		return tenWicketHauls;
+	}
+
+	public void setTenWicketHauls(int tenWicketHauls) {
+		this.tenWicketHauls = tenWicketHauls;
 	}
 }

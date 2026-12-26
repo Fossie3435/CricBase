@@ -1,6 +1,5 @@
 import { BattingPerformanceSummary, BowlingPerformanceSummary } from "./Match";
 import { Player } from "./Player";
-import {TournamentEdition } from "./Tournament"
 
 export interface CombinedStats {
 	battingStats: BattingStatline[];
@@ -71,6 +70,8 @@ export interface BowlingStatline {
 	economyRate: number;
 	average: number;
 	best: BowlingPerformanceSummary;
+	fiveWicketHauls: number;
+	tenWicketHauls: number;
 }
 
 export interface EventBowlingStatline {
@@ -90,5 +91,7 @@ export interface EventBowlingStatline {
 	noBalls: number;
 	economyRate: number;
 	average: number;
-	best: BowlingPerformanceSummary;
+	best: BowlingPerformanceSummary;	
+	fiveWicketHauls: number;
+	tenWicketHauls: number;
 }

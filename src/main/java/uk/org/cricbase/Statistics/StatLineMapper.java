@@ -34,10 +34,9 @@ public interface StatLineMapper {
 
 	@Insert("""
 		INSERT INTO bowling_stats
-			(bowler_id, tournament_edition_id, matches, innings, balls_bowled, runs_conceded, wickets, maidens, fours_conceded, sixes_conceded, wides, no_balls, best)
-
+			(bowler_id, tournament_edition_id, matches, innings, balls_bowled, runs_conceded, wickets, maidens, fours_conceded, sixes_conceded, wides, no_balls, best, five_wicket_hauls, ten_wicket_hauls)
 		VALUES
-			(#{bowlerId}, #{tournamentEditionId}, #{matches}, #{innings}, #{ballsBowled}, #{runsConceded}, #{wickets}, #{maidens}, #{foursConceded}, #{sixesConceded}, #{wides}, #{noBalls}, #{best.id})
+			(#{bowlerId}, #{tournamentEditionId}, #{matches}, #{innings}, #{ballsBowled}, #{runsConceded}, #{wickets}, #{maidens}, #{foursConceded}, #{sixesConceded}, #{wides}, #{noBalls}, #{best.id}, #{fiveWicketHauls}, #{tenWicketHauls})
 		ON CONFLICT (bowler_id, tournament_edition_id) DO UPDATE SET
 			matches = EXCLUDED.matches,
 			innings = EXCLUDED.innings,
@@ -49,7 +48,9 @@ public interface StatLineMapper {
 			sixes_conceded = EXCLUDED.sixes_conceded,
 			wides = EXCLUDED.wides,
 			no_balls = EXCLUDED.no_balls,
-			best = EXCLUDED.best
+			best = EXCLUDED.best,
+			five_wicket_hauls = EXCLUDED.five_wicket_hauls,
+			ten_wicket_hauls = EXCLUDED.ten_wicket_hauls
 	""")
     void insertOrUpdateBowlingStats(BowlingStatLine bowlingStatLine);
 	
@@ -916,6 +917,8 @@ public interface StatLineMapper {
 
 				bp.wicket_count AS best_wickets,
 				bp.runs_conceded AS best_runs,
+				bs.five_wicket_hauls AS five_wicket_hauls,
+				bs.ten_wicket_hauls AS ten_wicket_hauls,
 
 				1.0 * bs.runs_conceded
 					/ NULLIF(bs.wickets, 0) AS average,
@@ -950,6 +953,8 @@ public interface StatLineMapper {
 				SUM(bs.sixes_conceded) AS sixes_conceded,
 				SUM(bs.wides) AS wides,
 				SUM(bs.no_balls) AS no_balls,
+				SUM(bs.five_wicket_hauls) AS five_wicket_hauls,
+				SUM(bs.ten_wicket_hauls) AS ten_wicket_hauls,
 
 				1.0 * SUM(bs.runs_conceded)
 					/ NULLIF(SUM(bs.wickets), 0) AS average,
@@ -998,6 +1003,8 @@ public interface StatLineMapper {
 			ss.no_balls,
 			ss.average,
 			ss.economy_rate,
+			ss.five_wicket_hauls,
+			ss.ten_wicket_hauls,
 
 			sb.wicket_count AS best_wickets,
 			sb.runs_conceded AS best_runs,
@@ -1020,8 +1027,9 @@ public interface StatLineMapper {
 			ts.average AS tournament_average,
 			ts.economy_rate AS tournament_economy_rate,
 			ts.best_wickets AS tournament_best_wickets,
-			ts.best_runs AS tournament_best_runs
-
+			ts.best_runs AS tournament_best_runs,
+			ts.five_wicket_hauls AS tournament_five_wicket_hauls,
+			ts.ten_wicket_hauls AS tournament_ten_wicket_hauls
 		FROM season_stats ss
 		LEFT JOIN best_performance sb
 			ON ss.season = sb.season
@@ -1061,6 +1069,8 @@ public interface StatLineMapper {
 			SUM(bs.sixes_conceded) AS sixes_conceded,
 			SUM(bs.wides) AS wides,
 			SUM(bs.no_balls) AS no_balls,
+			SUM(bs.five_wicket_hauls) AS five_wicket_hauls,
+			SUM(bs.ten_wicket_hauls) AS ten_wicket_hauls,
 
 			COALESCE(
 				1.0 * SUM(bs.runs_conceded)

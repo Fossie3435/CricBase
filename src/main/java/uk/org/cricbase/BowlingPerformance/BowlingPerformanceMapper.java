@@ -80,5 +80,20 @@ public interface BowlingPerformanceMapper {
 		LIMIT 1
 	""")
     BowlingPerformance getBestBowlingPerformanceByTournamentEditionIdAndPlayerId(@Param("tId") long tournamentEditionId, @Param("pId") String playerId);
+
+	@Select("""
+		SELECT COUNT(*)
+		FROM (
+			SELECT m.id
+			FROM bowling_performances bp
+			JOIN innings i ON bp.inning_id = i.id
+			JOIN matches m ON i.match_id = m.id
+			WHERE m.tournament_id = #{tId}
+			  AND bp.bowler_id = #{pId}
+			GROUP BY m.id
+			HAVING SUM(bp.wicket_count) >= 10
+		) AS ten_wicket_hauls	
+	""")
+    int getTenWicketHaulCountByTournamentEditionIdAndPlayerId(@Param("tId") long tournamentEditionId, @Param("pId") String playerId);
         
 }
