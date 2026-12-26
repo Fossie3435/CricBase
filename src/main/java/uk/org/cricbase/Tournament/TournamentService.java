@@ -308,5 +308,12 @@ public class TournamentService {
 		}
     }
 
+    public void updateRosters() {
+		List<Long> tournamentEditionIds = this.tournamentMapper.findAllTournamentEditionIds();
+			for (Long id : tournamentEditionIds) {
+				this.rosterService.updatePlayersOnRosterByTournamentEditionId(id);
+			}
+    }
+
 
 }

@@ -55,7 +55,8 @@ public interface TournamentMapper {
     	@Result(property = "edition", column = "edition"),
     	@Result(property = "start", column = "start"),
     	@Result(property = "end", column = "end"),
-    	@Result(property = "tournamentId", column = "tournament_id")
+    	@Result(property = "tournamentId", column = "tournament_id"),
+		@Result(property = "rosters", column = "id", many=@Many(select = "uk.org.cricbase.Roster.RosterMapper.findRostersByTournamentEditionId"))
 	})
 	@Select("""
     	SELECT

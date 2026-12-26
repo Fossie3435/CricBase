@@ -16,7 +16,6 @@ import uk.org.cricbase.Statistics.DTO.BattingStatsSummary;
 import uk.org.cricbase.Statistics.DTO.BowlingLeaderboardEntry;
 import uk.org.cricbase.Statistics.DTO.BowlingStatsSummary;
 import uk.org.cricbase.Statistics.DTO.CareerSummary;
-import uk.org.cricbase.Statistics.DTO.SeasonBattingStatsSummary;
 import uk.org.cricbase.Statistics.DTO.SeasonBowlingStatsSummary;
 import uk.org.cricbase.Statistics.DTO.StatLeaderboard;
 import uk.org.cricbase.Statistics.DTO.YearBattingStatsSummary;
@@ -38,9 +37,6 @@ public class StatLineService {
 
 	public void calculateStatlines(long tournamentEditionId) {
 		List<Player> players = playerService.getPlayersByTournamentEdition(tournamentEditionId);
-		if(players.size() == 0) {
-			return;
-		}
 		for(Player p : players) {
 			this.calculateStatlinesForPlayer(tournamentEditionId, p.getId());
 		}

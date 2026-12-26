@@ -3,6 +3,7 @@ package uk.org.cricbase.Roster;
 import java.util.List;
 
 import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Many;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Param;
@@ -63,14 +64,12 @@ public interface RosterMapper {
 	""")
     List<RosterTournamentEditionEntry> findAllRosterSummaries();
 
-	@Results(id="roster", value={
-		@Result(property="id", column="id"),
-		@Result(property="name", column="name")
-	})
+	@ResultMap("roster")
 	@Select("""
 		SELECT 
 			id,
 			name,
+			tournament_edition_id
 		FROM rosters
 		WHERE id = #{rId}
 		AND name = #{rName}
@@ -124,4 +123,27 @@ public interface RosterMapper {
 	""")
     boolean isPlayerOnRoster(@Param("player") Player player, @Param("rId") long rosterId);
 
+	@Select("""
+	SELECT
+		id
+	FROM rosters
+	WHERE tournament_edition_id = #{teId}
+	""")
+    List<Long> findRosterIdsByTournamentEditionId(@Param("teId") long tournamentEditionId);
+
+	@Results(id = "roster", value = {
+		@Result(property="id", column="id"),
+		@Result(property = "name", column = "name"),
+		@Result(property = "tournamentEditionId", column = "tournament_edition_id"),
+		@Result(property = "players", column = "id", many = @Many(select = "uk.org.cricbase.Player.PlayerMapper.findPlayersOnRoster"))
+	})
+	@Select("""
+		SELECT
+			id,
+			name,
+			tricode
+		FROM rosters
+		WHERE tournament_edition_id = #{teId}
+	""")
+	List<Roster> findRostersByTournamentEditionId(@Param("teId") long tournamentEditionId);
 }

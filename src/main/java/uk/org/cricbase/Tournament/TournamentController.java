@@ -101,7 +101,8 @@ public class TournamentController {
 
 	@GetMapping("/updatestats")
 		public ResponseEntity<Void> updateAllStats() {
-		tournamentService.updateAllStats();
-		return ResponseEntity.ok().build();
-	}
+			this.tournamentService.updateRosters();
+			this.tournamentService.updateAllStats();
+			return ResponseEntity.ok().build();
+		}
 }

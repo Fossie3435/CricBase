@@ -93,6 +93,7 @@ public interface PlayerMapper {
     void updateNickname(Player player);
 
 	@ResultMap("playerResult")
+
 	@Select("""
 		SELECT DISTINCT p.*
 		FROM players_teams pt 
@@ -106,10 +107,12 @@ public interface PlayerMapper {
 	@ResultMap("playerResult")
 	@Select("""
 		SELECT DISTINCT p.*
-		FROM players_teams pt
-		JOIN teams t ON pt.team_id = t.id
-		RIGHT JOIN players p ON pt.player_id = p.id
-		WHERE t.roster_id = #{rId}
+		FROM players p
+		JOIN players_teams pt
+			ON pt.player_id = p.id
+		JOIN teams t
+			ON t.id = pt.team_id
+		WHERE t.roster_id = #{rId};
 	""")
     List<Player> findPlayersOnRoster(@Param("rId") long rosterId);
 

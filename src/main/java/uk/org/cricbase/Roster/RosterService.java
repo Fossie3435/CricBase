@@ -93,4 +93,10 @@ public class RosterService {
 			}
 		}
 	}
+
+    public void updatePlayersOnRosterByTournamentEditionId(long tournamentEditionId) {
+		for(Long id: this.rosterMapper.findRosterIdsByTournamentEditionId(tournamentEditionId)) {
+			this.insertCappedPlayersOnRoster(id);
+		}
+    }
 }
