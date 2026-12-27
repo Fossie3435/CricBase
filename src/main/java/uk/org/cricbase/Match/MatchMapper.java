@@ -233,7 +233,7 @@ public interface MatchMapper {
             INSERT INTO matches
             (balls_per_over, gender, match_number, match_type_number, match_format, overs, season, team_type, ground_id, player_of_the_match_id, result_type, type, date, tournament_id) 
             VALUES
-            (#{ballsPerOver}, #{gender}, #{matchNumber}, #{matchTypeNumber}, #{matchFormat}, #{overs}, #{season}, #{teamType}, #{ground.id}, #{playerOfTheMatch.id}, #{resultType}::result_type, #{matchType}::match_type, #{date}, #{tournament.id}) 
+            (#{ballsPerOver}, #{gender}, #{matchNumber}, #{matchTypeNumber}, #{matchFormat}::format, #{overs}, #{season}, #{teamType}, #{ground.id}, #{playerOfTheMatch.id}, #{resultType}::result_type, #{matchType}::match_type, #{date}, #{tournament.id}) 
             """)
     @Options(useGeneratedKeys = true, keyProperty = "id")
     void insertMatch(Match match);

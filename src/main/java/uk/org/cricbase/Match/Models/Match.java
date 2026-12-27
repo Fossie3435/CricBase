@@ -28,7 +28,7 @@ public class Match {
     
     private List<Inning> innings; 
     private Integer overs;
-    private String matchFormat;
+    private MatchFormat matchFormat;
     private String gender;    
     private int ballsPerOver;
     private int matchNumber;
@@ -67,6 +67,7 @@ public class Match {
     private String tossWinnerString;
     private String tournamentString;
     private String winnerString;
+	private String matchFormatString;
 
     public Match() {
         
@@ -168,7 +169,16 @@ public class Match {
     @JsonSetter("info")
     private void unpackInfo(Map<String, Object> info) {
         this.overs = (Integer) info.getOrDefault("overs", null);
-        this.matchFormat = (String) info.get("match_type");
+        this.matchFormatString = (String) info.get("match_type");
+
+		this.matchFormat = switch(matchFormatString) {
+			case "Test", "MDM" -> MatchFormat.FIRST_CLASS;
+			case "ODI", "ODM" -> MatchFormat.LIST_A;
+			case "T20", "IT20" -> MatchFormat.T20;
+			default -> null;
+		};
+
+
         this.gender = (String) info.get("gender");
         this.ballsPerOver = (int) info.getOrDefault("balls_per_over", 6);
         //this.dates = (List<Date>) info.get("dates");
@@ -295,14 +305,6 @@ public class Match {
 
     public void setInnings(List<Inning> innings) {
         this.innings = innings;
-    }
-
-    public String getMatchFormat() {
-        return matchFormat;
-    }
-
-    public void setMatchFormat(String matchFormat) {
-        this.matchFormat = matchFormat;
     }
 
     public Ground getGround() {
@@ -544,5 +546,21 @@ public class Match {
 
 	public void setMatchTypeNumber(Integer matchTypeNumber) {
 		this.matchTypeNumber = matchTypeNumber;
+	}
+
+	public MatchFormat getMatchFormat() {
+		return matchFormat;
+	}
+
+	public void setMatchFormat(MatchFormat matchFormat) {
+		this.matchFormat = matchFormat;
+	}
+
+	public String getMatchFormatString() {
+		return matchFormatString;
+	}
+
+	public void setMatchFormatString(String matchFormatString) {
+		this.matchFormatString = matchFormatString;
 	}
 }
