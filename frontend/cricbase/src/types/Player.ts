@@ -27,7 +27,11 @@ export function getBattingRole(player: Player) {
 export function getRole(player: Player) {
 	switch (player.role) {
 		case "BATTER":
-			return getBattingRole(player);
+			if( player.battingRole !== null) {
+				return getBattingRole(player);
+			} else {
+				return "Batter";
+			}
 		case "BOWLER":
 			return "Bowler"
 		case "ALL_ROUNDER":

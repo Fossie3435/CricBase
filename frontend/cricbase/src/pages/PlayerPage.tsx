@@ -1,7 +1,8 @@
 import { useParams } from "react-router-dom"
-import { getBattingRole, getBowlingHandedness, getPlayerBowlingStyle, getPlayerHandedness, getRole, Player } from "../types/Player";
+import {  Player } from "../types/Player";
 import  PlayerStatsBlock  from "../components/PlayerStatsBlock";
 import { useState, useEffect } from "react";
+import PlayerInfo from "../components/PlayerInfo";
 
 function PlayerPage() {
 	const { id } = useParams<{id: string}>();
@@ -26,15 +27,16 @@ function PlayerPage() {
 	if(!player) {
 		return <p>Loading...</p>;
 	}
-	console.log(player);
 	return ( 
 		<div className="playerPage">
-			<h1>{player.nickname}</h1>
-			<h3><i>{player.name}</i></h3>
-			<h3>{getRole(player)}</h3>
-			<h3>{getPlayerHandedness(player)}</h3>
-			<h4>Bowling: {getPlayerBowlingStyle(player)}</h4>
-			<h4>Batting: {getBattingRole(player)} </h4>
+			<div className="playerTopBar">
+				<div className="playerNames">
+					<h1>{player.nickname}</h1>
+					<h3><i>{player.name}</i></h3>
+				</div>
+				<PlayerInfo player={player} />
+			</div>
+			<hr/>
 			<PlayerStatsBlock id={id}/>
 		</div>
 	)
