@@ -22,6 +22,7 @@ public class TournamentEdition {
 	private String season;
 	private List<Roster> rosters;
 	private MatchFormat format;
+	private TournamentType type;
     // winning roster
     // season?
    
@@ -131,6 +132,14 @@ public class TournamentEdition {
 
 	public void setFormat(MatchFormat format) {
 		this.format = format;
+	}
+
+	public TournamentType getType() {
+		return type;
+	}
+
+	public void setType(TournamentType type) {
+		this.type = type;
 	}
 }
 

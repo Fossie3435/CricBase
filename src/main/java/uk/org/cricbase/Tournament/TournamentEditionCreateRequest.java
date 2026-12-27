@@ -19,6 +19,7 @@ public record TournamentEditionCreateRequest(
     String name,
 	String season,
 	MatchFormat format,
+	TournamentType type,
 	List<RosterCreateRequest> rosters
 ) {
 	public List<Roster> getRosters() {
