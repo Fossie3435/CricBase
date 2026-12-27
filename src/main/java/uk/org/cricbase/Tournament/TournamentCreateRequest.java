@@ -38,7 +38,8 @@ public record TournamentCreateRequest (
 		
 		tournamentEdition.setSeason(edition.season());
 		tournamentEdition.setRosters(edition.getRosters());
-        
+		tournamentEdition.setFormat(edition.format());
+
         return tournamentEdition;
     }
 

@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import uk.org.cricbase.Match.Models.MatchFormat;
 import uk.org.cricbase.Roster.Roster;
 import uk.org.cricbase.Roster.DTO.RosterCreateRequest;
 
@@ -17,6 +18,7 @@ public record TournamentEditionCreateRequest(
     LocalDate end,
     String name,
 	String season,
+	MatchFormat format,
 	List<RosterCreateRequest> rosters
 ) {
 	public List<Roster> getRosters() {

@@ -32,9 +32,9 @@ public interface TournamentMapper {
     
     @Insert("""
             INSERT INTO tournament_editions
-                (name, dates, tournament_id, edition, season)
+                (name, dates, tournament_id, edition, season, match_format)
             VALUES
-                (#{e.name}, daterange(#{e.start}::date, #{e.end}::date, '[)') , #{t}, #{e.edition}, #{e.season})
+                (#{e.name}, daterange(#{e.start}::date, #{e.end}::date, '[)') , #{t}, #{e.edition}, #{e.season}, #{format}::match_format)
             
             """)
     @Options(useGeneratedKeys = true, keyProperty = "e.id")

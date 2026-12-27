@@ -39,7 +39,7 @@ public class TournamentController {
 	public ResponseEntity<Void> updateTournamentEdition(@PathVariable long tournamentId) {
 		Tournament t = this.tournamentService.findTournamentById(tournamentId).orElse(null);
 		if(t != null) {
-			this.tournamentService.updateTournamentEditions(t);
+			this.tournamentService.updateTournamentEditionsInTournament(t);
 		}
 		return ResponseEntity.ok().build();
 	}

@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import uk.org.cricbase.Match.Models.MatchFormat;
 import uk.org.cricbase.Roster.Roster;
 import uk.org.cricbase.Roster.DTO.RosterCreateRequest;
 
@@ -20,6 +21,7 @@ public class TournamentEdition {
     private Long tournamentId;
 	private String season;
 	private List<Roster> rosters;
+	private MatchFormat format;
     // winning roster
     // season?
    
@@ -121,6 +123,14 @@ public class TournamentEdition {
 
 	public void setRosters(List<Roster> rosters) {
 		this.rosters = rosters;
+	}
+
+	public MatchFormat getFormat() {
+		return format;
+	}
+
+	public void setFormat(MatchFormat format) {
+		this.format = format;
 	}
 }
 
