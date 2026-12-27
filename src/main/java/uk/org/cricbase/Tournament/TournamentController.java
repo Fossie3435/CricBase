@@ -106,9 +106,17 @@ public class TournamentController {
 	}
 
 	@GetMapping("/updatestats")
-		public ResponseEntity<Void> updateAllStats() {
-			this.tournamentService.updateRosters();
-			this.tournamentService.updateAllStats();
-			return ResponseEntity.ok().build();
-		}
+	public ResponseEntity<Void> updateAllStats() {
+		this.tournamentService.updateRosters();
+		this.tournamentService.updateAllStats();
+		return ResponseEntity.ok().build();
+	}
+
+	@GetMapping("/fill")
+	public ResponseEntity<Void> fillMatches() {
+		this.tournamentService.addAdditionalGames();
+		this.tournamentService.addExtraAliases();
+		//this.tournamentService.addMatchesToExistingTournaments();
+		return ResponseEntity.ok().build();
+	}
 }

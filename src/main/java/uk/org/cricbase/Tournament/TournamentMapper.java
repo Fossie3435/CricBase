@@ -182,4 +182,14 @@ public interface TournamentMapper {
 		WHERE id = #{tId} 
 	""")
     Optional<Tournament> findTournamentById(@Param("tId") long tournamentId);
+
+	@Select("""
+		SELECT	
+			id,
+			name,
+			gender
+		FROM tournaments
+	""")
+	@ResultMap("tournament")
+    List<Tournament> findAllTournaments();
 }
