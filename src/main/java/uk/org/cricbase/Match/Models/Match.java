@@ -15,6 +15,7 @@ import uk.org.cricbase.Player.PlayerService;
 import uk.org.cricbase.Roster.Roster;
 import uk.org.cricbase.Roster.RosterService;
 import uk.org.cricbase.Team.Team;
+import uk.org.cricbase.Tournament.Gender;
 import uk.org.cricbase.Tournament.Tournament;
 import uk.org.cricbase.Tournament.TournamentEdition;
 import uk.org.cricbase.Tournament.TournamentService;
@@ -29,7 +30,7 @@ public class Match {
     private List<Inning> innings; 
     private Integer overs;
     private MatchFormat matchFormat;
-    private String gender;    
+    private Gender gender;    
     private int ballsPerOver;
     private int matchNumber;
     private TeamType teamType;
@@ -141,10 +142,8 @@ public class Match {
 		if (this.tournamentString == null) {
 			return;
 		}
-		Tournament tournament = tournamentService.findTournamentForNewMatch(tournamentString, season, gender);
-		if(tournament != null) {
-			this.tournament = tournamentService.findTournamentEditionInTournament(tournament, season).orElse(null);
-		} else {
+		this.tournament = tournamentService.findTournamentEditionForNewMatch(tournamentString, season, gender).orElse(null);
+		if (this.tournament == null) {
 			this.tournament = tournamentService.findTournamentEditionFromAliases(tournamentString, season, gender, matchNumber, teamOne.getName(), teamTwo.getName());
 		}
 	}
@@ -179,7 +178,12 @@ public class Match {
 		};
 
 
-        this.gender = (String) info.get("gender");
+        String gender = (String) info.get("gender");
+		this.gender = switch(gender) {
+			case "male" -> Gender.MALE;
+			case "female" -> Gender.FEMALE;
+			default -> null;
+		};
         this.ballsPerOver = (int) info.getOrDefault("balls_per_over", 6);
         //this.dates = (List<Date>) info.get("dates");
         String teamType = (String) info.get("team_type");
@@ -322,14 +326,6 @@ public class Match {
         this.ground = ground;
     }
 
-
-    public String getGender() {
-        return gender;
-    }
-
-    public void setGender(String gender) {
-        this.gender = gender;
-    }
 
     public int getBallsPerOver() {
         return ballsPerOver;
@@ -569,5 +565,13 @@ public class Match {
 
 	public void setTeamType(TeamType teamType) {
 		this.teamType = teamType;
+	}
+
+	public Gender getGender() {
+		return gender;
+	}
+
+	public void setGender(Gender gender) {
+		this.gender = gender;
 	}
 }

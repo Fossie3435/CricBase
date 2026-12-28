@@ -61,6 +61,7 @@ public class TournamentEdition {
 		this.rosters = request.getRosters();
 		this.format = request.format();
 		this.teamType = request.teamType();
+		this.type = request.type();
     }
 
     public TournamentEdition(long id) {

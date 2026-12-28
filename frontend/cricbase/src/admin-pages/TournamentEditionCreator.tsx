@@ -9,8 +9,17 @@ interface Roster {
     tricode: string;
 }
 
+type MatchFormat = "FIRST_CLASS" | "LIST_A" | "T20" | "HUNDRED_BALL";
+type TournamentType = "SERIES" | "TOURNAMENT";
+type TeamType = "CLUB" | "INTERNATIONAL";
+
 function TournamentEditionCreator({ tournamentId }: TournamentEditionCreatorProps) {
+    const [name, setName] = useState("");
     const [season, setSeason] = useState("");
+    const [format, setFormat] = useState<MatchFormat>("T20");
+    const [type, setType] = useState<TournamentType>("SERIES");
+    const [teamType, setTeamType] = useState<TeamType>("INTERNATIONAL");
+
     const [rosters, setRosters] = useState<Roster[]>([
         { name: "", tricode: "" }
     ]);
@@ -41,7 +50,11 @@ function TournamentEditionCreator({ tournamentId }: TournamentEditionCreatorProp
 
         const request = {
             tournamentId,
+            name,
             season,
+            format,
+            type,
+            teamType,
             rosters
         };
 
@@ -75,6 +88,16 @@ function TournamentEditionCreator({ tournamentId }: TournamentEditionCreatorProp
 
             <form onSubmit={handleSubmit}>
                 <label>
+                    Name
+                    <input
+                        type="text"
+                        value={name}
+                        onChange={e => setName(e.target.value)}
+                        required
+                    />
+                </label>
+
+                <label>
                     Season
                     <input
                         type="text"
@@ -82,6 +105,44 @@ function TournamentEditionCreator({ tournamentId }: TournamentEditionCreatorProp
                         onChange={e => setSeason(e.target.value)}
                         required
                     />
+                </label>
+
+                <label>
+                    Match Format
+                    <select
+                        value={format}
+                        onChange={e => setFormat(e.target.value as MatchFormat)}
+                        required
+                    >
+                        <option value="FIRST_CLASS">First Class</option>
+                        <option value="LIST_A">List A</option>
+                        <option value="T20">T20</option>
+                        <option value="HUNDRED_BALL">Hundred Ball</option>
+                    </select>
+                </label>
+
+                <label>
+                    Type
+                    <select
+                        value={type}
+                        onChange={e => setType(e.target.value as TournamentType)}
+                        required
+                    >
+                        <option value="SERIES">Series</option>
+                        <option value="TOURNAMENT">Tournament</option>
+                    </select>
+                </label>
+
+                <label>
+                    Team Type
+                    <select
+                        value={teamType}
+                        onChange={e => setTeamType(e.target.value as TeamType)}
+                        required
+                    >
+                        <option value="CLUB">Club</option>
+                        <option value="INTERNATIONAL">International</option>
+                    </select>
                 </label>
 
                 <h2>Rosters</h2>
@@ -117,6 +178,7 @@ function TournamentEditionCreator({ tournamentId }: TournamentEditionCreatorProp
                         <button
                             type="button"
                             onClick={() => removeRoster(index)}
+                            disabled={rosters.length === 1}
                         >
                             Remove roster
                         </button>
@@ -138,4 +200,3 @@ function TournamentEditionCreator({ tournamentId }: TournamentEditionCreatorProp
 }
 
 export default TournamentEditionCreator;
-

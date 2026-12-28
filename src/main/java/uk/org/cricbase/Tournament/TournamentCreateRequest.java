@@ -40,6 +40,7 @@ public record TournamentCreateRequest (
 		tournamentEdition.setRosters(edition.getRosters());
 		tournamentEdition.setFormat(edition.format());
 		tournamentEdition.setType(edition.type());
+		tournamentEdition.setTeamType(edition.teamType());
 
         return tournamentEdition;
     }

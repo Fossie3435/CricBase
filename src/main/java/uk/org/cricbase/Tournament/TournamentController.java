@@ -31,7 +31,7 @@ public class TournamentController {
     @PostMapping("/edition")
     public ResponseEntity<Void> addNewEdition(@RequestBody TournamentEditionCreateRequest request) {
         TournamentEdition te = this.tournamentService.createTournamentEdition(request);
-		this.tournamentService.addMatchesToEdition(te, "test");
+		this.tournamentService.addMatchesToEdition(te, "odi");
         return ResponseEntity.ok().build();
     }
 
