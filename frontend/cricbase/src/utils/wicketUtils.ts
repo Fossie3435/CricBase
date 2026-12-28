@@ -38,7 +38,9 @@ export function getWicketString(bowlingTeam: TeamSummary, wicket: WicketSummary)
 				var bowler = getPlayerScorecardName(getPlayerOnTeam(bowlingTeam, wicket.bowlerId));
 			return "st " + fielder + " b " + bowler
 		case "run out":
-			console.log(wicket.fielders)
+			if(wicket.fielders.length == 0) {
+			return "run out";
+			}
 			var fielders = wicket.fielders.map((fielder) => (fielder.substitute ? "sub": getPlayerScorecardName(getPlayerOnTeam(bowlingTeam, fielder.fielder))));
 			var fieldersString = fielders[0];
 			for (let i = 1; i < fielders.length; i++) {
