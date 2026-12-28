@@ -32,7 +32,7 @@ public class Match {
     private String gender;    
     private int ballsPerOver;
     private int matchNumber;
-    private String teamType;
+    private TeamType teamType;
     private String season;
     private LocalDate date;
    private String venue;
@@ -182,7 +182,14 @@ public class Match {
         this.gender = (String) info.get("gender");
         this.ballsPerOver = (int) info.getOrDefault("balls_per_over", 6);
         //this.dates = (List<Date>) info.get("dates");
-        this.teamType = (String) info.get("team_type");
+        String teamType = (String) info.get("team_type");
+
+		this.teamType = switch(teamType) {
+			case "club" -> TeamType.CLUB;
+			case "international" -> TeamType.INTERNATIONAL;
+			default -> null;
+		};
+
         this.season = String.valueOf(info.get("season"));
         
         List<String> dates = (List<String>) info.get("dates");
@@ -338,14 +345,6 @@ public class Match {
 
     public void setMatchNumber(int matchNumber) {
         this.matchNumber = matchNumber;
-    }
-
-       public String getTeamType() {
-        return teamType;
-    }
-
-    public void setTeamType(String teamType) {
-        this.teamType = teamType;
     }
 
     public String getSeason() {
@@ -562,5 +561,13 @@ public class Match {
 
 	public void setMatchFormatString(String matchFormatString) {
 		this.matchFormatString = matchFormatString;
+	}
+
+	public TeamType getTeamType() {
+		return teamType;
+	}
+
+	public void setTeamType(TeamType teamType) {
+		this.teamType = teamType;
 	}
 }

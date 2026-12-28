@@ -114,9 +114,7 @@ public class TournamentController {
 
 	@GetMapping("/fill")
 	public ResponseEntity<Void> fillMatches() {
-		this.tournamentService.addAdditionalGames();
-		this.tournamentService.addExtraAliases();
-		//this.tournamentService.addMatchesToExistingTournaments();
+		this.tournamentService.addMatchesToExistingTournaments();
 		return ResponseEntity.ok().build();
 	}
 }

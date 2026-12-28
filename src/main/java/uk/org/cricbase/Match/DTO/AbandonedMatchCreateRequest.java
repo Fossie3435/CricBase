@@ -3,13 +3,14 @@ package uk.org.cricbase.Match.DTO;
 import java.time.LocalDate;
 
 import uk.org.cricbase.Match.Models.MatchFormat;
+import uk.org.cricbase.Match.Models.TeamType;
 
 public record AbandonedMatchCreateRequest(
 	int ballsPerOver,
 	String gender,
 	MatchFormat matchFormat,
 	String season,
-	String team_type,
+	TeamType team_type,
 	int overs,
 	long groundId,
 	String matchType,
