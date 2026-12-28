@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import uk.org.cricbase.Match.Models.MatchFormat;
+import uk.org.cricbase.Match.Models.TeamType;
 import uk.org.cricbase.Roster.Roster;
-import uk.org.cricbase.Roster.DTO.RosterCreateRequest;
 
 /**
  *
@@ -23,6 +23,7 @@ public class TournamentEdition {
 	private List<Roster> rosters;
 	private MatchFormat format;
 	private TournamentType type;
+	private TeamType teamType;
     // winning roster
     // season?
    
@@ -58,6 +59,8 @@ public class TournamentEdition {
         this.tournamentId = request.tournamentId();
 		this.season = request.season();
 		this.rosters = request.getRosters();
+		this.format = request.format();
+		this.teamType = request.teamType();
     }
 
     public TournamentEdition(long id) {
@@ -140,6 +143,14 @@ public class TournamentEdition {
 
 	public void setType(TournamentType type) {
 		this.type = type;
+	}
+
+	public TeamType getTeamType() {
+		return teamType;
+	}
+
+	public void setTeamType(TeamType teamType) {
+		this.teamType = teamType;
 	}
 }
 
