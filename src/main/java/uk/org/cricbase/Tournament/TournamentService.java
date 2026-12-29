@@ -344,13 +344,13 @@ public class TournamentService {
 		ArrayList<TournamentEditionAlias> aliases = new ArrayList<>();
 
 		// The Ashes
-		aliases.add(new TournamentEditionAlias("Australia tour of England and Scotland", "test", 6, null, null, List.of("England", "Australia"))); // 2005
-		aliases.add(new TournamentEditionAlias("England tour of Australia", "test", 6, null, null, List.of("England", "Australia"))); // 2006/07
-		aliases.add(new TournamentEditionAlias("England tour of Australia and New Zealand", "test", 6, null, null, List.of("England", "Australia"))); // 2017/18
+		aliases.add(new TournamentEditionAlias("Australia tour of England and Scotland", "test", 9, null, null, List.of("England", "Australia"))); // 2005
+		aliases.add(new TournamentEditionAlias("England tour of Australia", "test", 9, null, null, List.of("England", "Australia"))); // 2006/07
+		aliases.add(new TournamentEditionAlias("England tour of Australia and New Zealand", "test", 9, null, null, List.of("England", "Australia"))); // 2017/18
 
 		// England tours of New Zealand
-		aliases.add(new TournamentEditionAlias("England in New Zealand Test Series", "test", 4, null, null, List.of("England", "New Zealand"))); // 2012/13
-		aliases.add(new TournamentEditionAlias("England tour of Australia and New Zealand", "test", 4, null, null, List.of("England", "New Zealand"))); // 2017/18
+		aliases.add(new TournamentEditionAlias("England in New Zealand Test Series", "test", 2, null, null, List.of("England", "New Zealand"))); // 2012/13
+		aliases.add(new TournamentEditionAlias("England tour of Australia and New Zealand", "test", 2, null, null, List.of("England", "New Zealand"))); // 2017/18
 		// 2019/20
 
 		// England tours of India
@@ -358,51 +358,49 @@ public class TournamentService {
 		aliases.add(new TournamentEditionAlias("Pataudi Trophy", "test", 1, null, null, List.of("India", "England"))); // 2016/17
 
 		// England tours of South Africa
-		aliases.add(new TournamentEditionAlias("Basil D'Oliveira Trophy", "test", 10, null, null, List.of("England", "South Africa"))); // 2019/20
+		aliases.add(new TournamentEditionAlias("Basil D'Oliveira Trophy", "test", 6, null, null, List.of("England", "South Africa"))); // 2019/20
 
 		// England tours of West Indies
-		aliases.add(new TournamentEditionAlias("The Wisden Trophy", "test", 8, null, null, List.of("England", "West Indies"))); // 2015
+		aliases.add(new TournamentEditionAlias("The Wisden Trophy", "test", 4, null, null, List.of("England", "West Indies"))); // 2015
 
 		// New Zealand tours of England
-		aliases.add(new TournamentEditionAlias("New Zealand in England Test Series", "test", 4, null, null, List.of("New Zealand", "England"))); // 2013, 2015
+		aliases.add(new TournamentEditionAlias("New Zealand in England Test Series", "test", 2, null, null, List.of("New Zealand", "England"))); // 2013, 2015
 
 		// Pakistan tours of England
-		aliases.add(new TournamentEditionAlias("Pakistan in England Test Series", "test", 9, null, null, List.of("Pakistan", "England"))); // 2016
-		aliases.add(new TournamentEditionAlias("Pakistan tour of Ireland, England and Scotland", "test", 9, null, null, List.of("Pakistan", "England"))); // 2018
+		aliases.add(new TournamentEditionAlias("Pakistan in England Test Series", "test", 5, null, null, List.of("Pakistan", "England"))); // 2016
+		aliases.add(new TournamentEditionAlias("Pakistan tour of Ireland, England and Scotland", "test", 5, null, null, List.of("Pakistan", "England"))); // 2018
 
 		// Sri Lanka tours of England
-		aliases.add(new TournamentEditionAlias("Sri Lanka in England Test Series", "test", 7, null, null, List.of("Sri Lanka", "England"))); // 2014, 2016
+		aliases.add(new TournamentEditionAlias("Sri Lanka in England Test Series", "test", 3, null, null, List.of("Sri Lanka", "England"))); // 2014, 2016
 
 		// England tours of Bangladesh
-		aliases.add(new TournamentEditionAlias("England in Bangladesh Test Series", "test", 13, null, null, List.of("England", "Bangladesh"))); // 2016
+		aliases.add(new TournamentEditionAlias("England in Bangladesh Test Series", "test", 7, null, null, List.of("England", "Bangladesh"))); // 2016
 
 		// India tours of England
-		aliases.add(new TournamentEditionAlias("Pataudi Trophy", "test", 2, null, null, List.of("India", "England"))); // 2007, 2011, 2014, 2018
+		aliases.add(new TournamentEditionAlias("Pataudi Trophy", "test", 1, null, null, List.of("India", "England"))); // 2007, 2011, 2014, 2018
 		aliases.add(new TournamentEditionAlias("India tour of Ireland and England", "test", 1, null, null, List.of("India", "England"))); // 2018India tour of Ireland, England and Scotland
 		aliases.add(new TournamentEditionAlias("India tour of Ireland, England and Scotland", "test", 1, null, null, List.of("India", "England"))); // 2018
 																																		  //
 		// England tours of Sri Lanka
-		aliases.add(new TournamentEditionAlias("England tour of Sri Lanka", "test", 7, null, null, List.of("England", "Sri Lanka"))); // 2018/19
+		aliases.add(new TournamentEditionAlias("England tour of Sri Lanka", "test", 3, null, null, List.of("England", "Sri Lanka"))); // 2018/19
 
 		// Pakistan tour of Pakistan
-		aliases.add(new TournamentEditionAlias("Pakistan v England Test Series", "test", 9, null, null, List.of("Pakistan", "England"))); // 2015/16
+		aliases.add(new TournamentEditionAlias("Pakistan v England Test Series", "test", 5, null, null, List.of("Pakistan", "England"))); // 2015/16
 																																		  
-		aliases.add(new TournamentEditionAlias("Ireland tour of England", "test", 16, null, null, List.of("England", "Ireland"))); // 2019/2023
+		aliases.add(new TournamentEditionAlias("Ireland tour of England", "test", 8, null, null, List.of("England", "Ireland"))); // 2019/2023
 		
 		// South Africa tour of England
-		aliases.add(new TournamentEditionAlias("Basil D'Oliveira Trophy", "test", 10, null, null, List.of("England", "South Africa"))); 
+		aliases.add(new TournamentEditionAlias("Basil D'Oliveira Trophy", "test", 6, null, null, List.of("England", "South Africa"))); 
 
-		aliases.add(new TournamentEditionAlias("Basil D'Oliveira Trophy", "test", 10, null, null, List.of("England", "South Africa")));
 
 		// England tours of New Zealand
-		aliases.add(new TournamentEditionAlias("England tour of New Zealand", "test", 4, null, null, List.of("England", "New Zealand"))); // 2024/25
-		aliases.add(new TournamentEditionAlias("England tour of New Zealand", "test", 4, null, null, List.of("England", "New Zealand"))); // 2022/23
+		aliases.add(new TournamentEditionAlias("England tour of New Zealand", "test", 2, null, null, List.of("England", "New Zealand"))); // 2022/23
 
 		// Sri Lanka tour of England
-		aliases.add(new TournamentEditionAlias("Sri Lanka tour of England", "test", 7, null, null, List.of("Sri Lanka", "England"))); // 2024
+		aliases.add(new TournamentEditionAlias("Sri Lanka tour of England", "test", 3, null, null, List.of("Sri Lanka", "England"))); // 2024
 
 		// South Africa tour of England
-		aliases.add(new TournamentEditionAlias("South Africa tour of England", "test", 10, null, null, List.of("South Africa", "England"))); // 2022
+		aliases.add(new TournamentEditionAlias("South Africa tour of England", "test", 6, null, null, List.of("South Africa", "England"))); // 2022
 
 		// England tour of India
 		aliases.add(new TournamentEditionAlias("England tour of India", "test", 1, null, null, List.of("England", "India"))); // 2020/21
@@ -411,32 +409,26 @@ public class TournamentService {
 		aliases.add(new TournamentEditionAlias("India tour of England", "test", 1, null, null, List.of("India", "England"))); // 2025
 
 		// New Zealand tour of England
-		aliases.add(new TournamentEditionAlias("New Zealand tour of England", "test", 4, null, null, List.of("New Zealand", "England"))); // 2026
-		aliases.add(new TournamentEditionAlias("New Zealand tour of England", "test", 4, null, null, List.of("New Zealand", "England"))); // 2022
-		aliases.add(new TournamentEditionAlias("New Zealand tour of England", "test", 4, null, null, List.of("New Zealand", "England"))); // 2021
+		aliases.add(new TournamentEditionAlias("New Zealand tour of England", "test", 2, null, null, List.of("New Zealand", "England"))); // 2026
 
 		// West Indies tour of England
-		aliases.add(new TournamentEditionAlias("West Indies tour of England", "test", 8, null, null, List.of("West Indies", "England"))); // 2017
-		aliases.add(new TournamentEditionAlias("West Indies tour of England", "test", 8, null, null, List.of("West Indies", "England"))); // 2024
+		aliases.add(new TournamentEditionAlias("West Indies tour of England", "test", 4, null, null, List.of("West Indies", "England"))); // 2017
 
 		// England tour of West Indies
-		aliases.add(new TournamentEditionAlias("England tour of West Indies", "test", 8, null, null, List.of("England", "West Indies"))); // 2021/22
-		aliases.add(new TournamentEditionAlias("England tour of West Indies", "test", 8, null, null, List.of("England", "West Indies"))); // 2018/19
+		aliases.add(new TournamentEditionAlias("England tour of West Indies", "test", 4, null, null, List.of("England", "West Indies"))); // 2021/22
 
 		// Pakistan tour of England
-		aliases.add(new TournamentEditionAlias("Pakistan tour of England", "test", 9, null, null, List.of("Pakistan", "England"))); // 2026
-		aliases.add(new TournamentEditionAlias("Pakistan tour of England", "test", 9, null, null, List.of("Pakistan", "England"))); // 2020
+		aliases.add(new TournamentEditionAlias("Pakistan tour of England", "test", 5, null, null, List.of("Pakistan", "England"))); // 2026
 
 		// England tour of Pakistan
-		aliases.add(new TournamentEditionAlias("England tour of Pakistan", "test", 9, null, null, List.of("England", "Pakistan"))); // 2022/23
-		aliases.add(new TournamentEditionAlias("England tour of Pakistan", "test", 9, null, null, List.of("England", "Pakistan"))); // 2024/25
+		aliases.add(new TournamentEditionAlias("England tour of Pakistan", "test", 5, null, null, List.of("England", "Pakistan"))); // 2024/25
 		for (TournamentEditionAlias alias: aliases) {
 			this.addMatchesThroughAlias(alias);
 		}
 	}
 
 	public void addAdditionalGames() {
-		this.addMatchToEdition(3, "test/1320741.json"); // India 2022 match	
+		this.addMatchToEdition(16, "test/1320741.json"); // India 2022 match	
 	}
 
 

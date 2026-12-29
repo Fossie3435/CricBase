@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import uk.org.cricbase.Match.Models.MatchFormat;
+import uk.org.cricbase.Match.Models.TeamType;
 import uk.org.cricbase.Statistics.DTO.BattingLeaderboardEntry;
 import uk.org.cricbase.Statistics.DTO.BowlingLeaderboardEntry;
 import uk.org.cricbase.Statistics.DTO.CareerSummary;
@@ -29,8 +31,11 @@ public class StatsController {
 	}
 	
 	@GetMapping("/players/{playerId}")
-	public ResponseEntity<CareerSummary> getCareerStats(@PathVariable String playerId) {
-		return ResponseEntity.ok(this.statlineService.getCareerStats(playerId));
+	public ResponseEntity<CareerSummary> getCareerStats(@PathVariable String playerId, @RequestParam(required = false) MatchFormat matchFormat, @RequestParam(required = false) TeamType teamType) { 
+		if (matchFormat == null || teamType == null) {
+			return ResponseEntity.badRequest().build();
+		}
+		return ResponseEntity.ok(this.statlineService.getCareerStats(playerId, matchFormat, teamType));
 	}	
 
 	@GetMapping("/editions/{editionId}/leaders")

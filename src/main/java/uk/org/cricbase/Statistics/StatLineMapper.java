@@ -10,6 +10,8 @@ import org.apache.ibatis.annotations.ResultMap;
 import org.apache.ibatis.annotations.Results;
 import org.apache.ibatis.annotations.Select;
 
+import uk.org.cricbase.Match.Models.MatchFormat;
+import uk.org.cricbase.Match.Models.TeamType;
 import uk.org.cricbase.Statistics.DTO.BattingLeaderboardEntry;
 import uk.org.cricbase.Statistics.DTO.BattingStatsSummary;
 import uk.org.cricbase.Statistics.DTO.BowlingLeaderboardEntry;
@@ -731,6 +733,8 @@ public interface StatLineMapper {
 			JOIN batting_performances bp ON bs.best = bp.id
 			JOIN tournament_editions te ON bs.tournament_edition_id = te.id
 			WHERE bs.batter_id = #{playerId}
+				AND te.team_type = #{teamType}::team_type
+				AND te.match_format = #{matchFormat}::match_format
 		)
 		SELECT
 			SUM(bs.matches) AS matches,
@@ -752,14 +756,18 @@ public interface StatLineMapper {
 			bp.runs AS best_runs,
 			bp.is_dismissed AS best_is_dismissed
 		FROM batting_stats bs
+		JOIN tournament_editions te
+			ON te.id = bs.tournament_edition_id
 		JOIN best_performance bp
 			ON rank = 1
 		WHERE bs.batter_id = #{playerId}
+				AND te.team_type = #{teamType}::team_type
+				AND te.match_format = #{matchFormat}::match_format
 		GROUP BY
 			bp.runs,
 			bp.is_dismissed
 	""") 
-    BattingStatsSummary getCareerBattingStats(@Param("playerId") String playerId);
+    BattingStatsSummary getCareerBattingStats(@Param("playerId") String playerId, @Param("matchFormat") MatchFormat matchFormat, @Param("teamType") TeamType teamType);
 
 	@Select("""
 		WITH tournament_stats AS (
@@ -802,6 +810,8 @@ public interface StatLineMapper {
 				ON bs.best = bp.id
 
 			WHERE bs.batter_id = #{playerId}
+				AND te.team_type = #{teamType}::team_type
+				AND te.match_format = #{matchFormat}::match_format
 		),	season_stats AS (
 			SELECT
 				LEFT(te.season, 4) AS season,
@@ -829,6 +839,8 @@ public interface StatLineMapper {
 			JOIN tournament_editions te ON bs.tournament_edition_id = te.id
 			
 			WHERE bs.batter_id = #{playerId}
+				AND te.team_type = #{teamType}::team_type
+				AND te.match_format = #{matchFormat}::match_format
 			GROUP BY LEFT(te.season, 4)
 		), best_performance AS (
 			SELECT 
@@ -843,7 +855,9 @@ public interface StatLineMapper {
 				batting_stats bs
 			JOIN batting_performances bp ON bs.best = bp.id
 			JOIN tournament_editions te ON bs.tournament_edition_id = te.id
-			WHERE bs.batter_id = #{playerId}
+			WHERE bs.batter_id = #{playerId} 
+				AND te.team_type = #{teamType}::team_type
+				AND te.match_format = #{matchFormat}::match_format
 		)
 		SELECT
 			ss.season AS year,
@@ -891,7 +905,7 @@ public interface StatLineMapper {
 			lower (ts.tournament_edition_dates) ASC
 		""")
 	@ResultMap("yearBattingStatsSummary")
-    List<YearBattingStatsSummary> getYearBattingStatsSummary(@Param("playerId") String playerId);
+    List<YearBattingStatsSummary> getYearBattingStatsSummary(@Param("playerId") String playerId, @Param("matchFormat") MatchFormat matchFormat, @Param("teamType") TeamType teamType);
 
 	@Select("""
 		WITH tournament_stats AS (
@@ -938,6 +952,8 @@ public interface StatLineMapper {
 				ON bs.best = bp.id
 
 			WHERE bs.bowler_id = #{playerId}
+				AND te.team_type = #{teamType}::team_type
+				AND te.match_format = #{matchFormat}::match_format
 		),
 		season_stats AS (
 			SELECT
@@ -967,6 +983,8 @@ public interface StatLineMapper {
 				ON bs.tournament_edition_id = te.id
 
 			WHERE bs.bowler_id = #{playerId}
+				AND te.team_type = #{teamType}::team_type
+				AND te.match_format = #{matchFormat}::match_format
 			GROUP BY LEFT(te.season, 4)
 		),
 		best_performance AS (
@@ -987,6 +1005,8 @@ public interface StatLineMapper {
 				ON bs.tournament_edition_id = te.id
 
 			WHERE bs.bowler_id = #{playerId}
+				AND te.team_type = #{teamType}::team_type
+				AND te.match_format = #{matchFormat}::match_format
 		)
 		SELECT
 			ss.season AS year,
@@ -1041,7 +1061,7 @@ public interface StatLineMapper {
 			lower(ts.tournament_edition_dates) ASC
 	""")
 	@ResultMap("yearBowlingStatsSummary")
-    List<YearBowlingStatsSummary> getYearBowlingStatsSummary(@Param("playerId") String playerId);
+    List<YearBowlingStatsSummary> getYearBowlingStatsSummary(@Param("playerId") String playerId, @Param("matchFormat") MatchFormat matchFormat, @Param("teamType") TeamType teamType);
 
 	@ResultMap("bowlingStatsSummary")
 	@Select("""
@@ -1057,6 +1077,8 @@ public interface StatLineMapper {
 			JOIN tournament_editions te
 				ON bs.tournament_edition_id = te.id
 			WHERE bs.bowler_id = #{playerId}
+				AND te.team_type = #{teamType}::team_type
+				AND te.match_format = #{matchFormat}::match_format
 		)
 		SELECT
 			SUM(bs.matches) AS matches,
@@ -1087,10 +1109,14 @@ public interface StatLineMapper {
 		FROM bowling_stats bs
 		JOIN best_performance bp
 			ON bp.rank = 1
+		JOIN tournament_editions te
+			ON te.id = bs.tournament_edition_id
 		WHERE bs.bowler_id = #{playerId}
+				AND te.team_type = #{teamType}::team_type
+				AND te.match_format = #{matchFormat}::match_format
 		GROUP BY
 			bp.wicket_count,
 			bp.runs_conceded
 	""")
-    BowlingStatsSummary getCareerBowlingStats(String playerId);
+    BowlingStatsSummary getCareerBowlingStats(String playerId, @Param("matchFormat") MatchFormat matchFormat, @Param("teamType") TeamType teamType);
 }

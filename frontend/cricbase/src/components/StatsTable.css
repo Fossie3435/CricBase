@@ -1,3 +1,31 @@
+.stats-tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 2px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.stats-tab {
+    background: none;
+    border: none;
+    padding: 10px 16px;
+    cursor: pointer;
+    color: #777;
+    font-size: 1rem;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+}
+
+.stats-tab:hover {
+    color: #333;
+}
+
+.stats-tab.active {
+    color: #007bff;
+    border-bottom-color: #007bff;
+    font-weight: bold;
+}
+
 .stats-table {
     border-collapse: collapse;
     width: 75%;
