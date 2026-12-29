@@ -67,4 +67,10 @@ public class StatsController {
 	public ResponseEntity<List<BowlingLeaderboardEntry>> getTournamentBowlingStats(@PathVariable long tournamentId) {
 		return ResponseEntity.ok(this.statlineService.getQualifiedBowlingStatLinesForTournament(tournamentId));
 	}
+
+	@GetMapping("/test2")
+	public ResponseEntity<Void> test2() {
+		this.statlineService.calculateStatlinesForPlayer(37l, "e087956b");
+		return ResponseEntity.ok().build();
+	}
 }

@@ -18,7 +18,6 @@ import uk.org.cricbase.Statistics.DTO.BattingStatsSummary;
 import uk.org.cricbase.Statistics.DTO.BowlingLeaderboardEntry;
 import uk.org.cricbase.Statistics.DTO.BowlingStatsSummary;
 import uk.org.cricbase.Statistics.DTO.CareerSummary;
-import uk.org.cricbase.Statistics.DTO.SeasonBowlingStatsSummary;
 import uk.org.cricbase.Statistics.DTO.StatLeaderboard;
 import uk.org.cricbase.Statistics.DTO.YearBattingStatsSummary;
 import uk.org.cricbase.Statistics.DTO.YearBowlingStatsSummary;
@@ -51,27 +50,24 @@ public class StatLineService {
 			return;
 		}
 		List<BattingPerformanceSummary> battingPerformances = this.battingPerformanceMapper.getBattingPerformancesByPlayerIdAndTournamentEditionId(tournamentEditionId, playerId);
-		if(battingPerformances.size() != 0) {
-			BattingStatLine battingStatLine = new BattingStatLine(playerId, tournamentEditionId);
-			for(BattingPerformanceSummary bp : battingPerformances) {
-				battingStatLine.add(bp);
-			}
-			battingStatLine.setMatches(matches);
-			battingStatLine.setBest(this.battingPerformanceMapper.getBestBattingPerformanceByTournamentEditionIdAndPlayerId(tournamentEditionId, playerId));
-			this.statLineMapper.insertOrUpdateBattingStats(battingStatLine);
+
+		BattingStatLine battingStatLine = new BattingStatLine(playerId, tournamentEditionId);
+		for(BattingPerformanceSummary bp : battingPerformances) {
+			battingStatLine.add(bp);
 		}
+		battingStatLine.setMatches(matches);
+		battingStatLine.setBest(this.battingPerformanceMapper.getBestBattingPerformanceByTournamentEditionIdAndPlayerId(tournamentEditionId, playerId));
+		this.statLineMapper.insertOrUpdateBattingStats(battingStatLine);
 
 		List<BowlingPerformanceSummary> bowlingPerformances = this.bowlingPerformanceMapper.getBowlingPerformancesByPlayerIdAndTournamentEditionId(tournamentEditionId, playerId);
-		if(bowlingPerformances.size() != 0) {
-			BowlingStatLine bowlingStatLine = new BowlingStatLine(playerId, tournamentEditionId);
-			for(BowlingPerformanceSummary bp : bowlingPerformances) {
-				bowlingStatLine.add(bp);
-			}
-			bowlingStatLine.setMatches(matches);
-			bowlingStatLine.setBest(this.bowlingPerformanceMapper.getBestBowlingPerformanceByTournamentEditionIdAndPlayerId(tournamentEditionId, playerId));
-			bowlingStatLine.setTenWicketHauls(this.bowlingPerformanceMapper.getTenWicketHaulCountByTournamentEditionIdAndPlayerId(tournamentEditionId, playerId));
-			this.statLineMapper.insertOrUpdateBowlingStats(bowlingStatLine);	
+		BowlingStatLine bowlingStatLine = new BowlingStatLine(playerId, tournamentEditionId);
+		for(BowlingPerformanceSummary bp : bowlingPerformances) {
+			bowlingStatLine.add(bp);
 		}
+		bowlingStatLine.setMatches(matches);
+		bowlingStatLine.setBest(this.bowlingPerformanceMapper.getBestBowlingPerformanceByTournamentEditionIdAndPlayerId(tournamentEditionId, playerId));
+		bowlingStatLine.setTenWicketHauls(this.bowlingPerformanceMapper.getTenWicketHaulCountByTournamentEditionIdAndPlayerId(tournamentEditionId, playerId));
+		this.statLineMapper.insertOrUpdateBowlingStats(bowlingStatLine);	
 	}
 
     public CareerSummary getCareerStats(String playerId, MatchFormat matchFormat, TeamType teamType) {
