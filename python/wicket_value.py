@@ -3,31 +3,42 @@ from sqlalchemy import create_engine
 from xgboost import XGBRegressor
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error, mean_absolute_error
-
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+import numpy as np
+import matplotlib.pyplot as plt
 
 engine = create_engine(
     "postgresql+psycopg://postgres:your_password@localhost:5432/cricbase"
 )
 
 df = pd.read_sql("""
-    
-    WITH tournament_averages AS (
+    WITH global_average AS (
+        SELECT AVG(i.total_runs) AS global_average
+        FROM innings i
+    ), tournament_averages AS (
         SELECT
             m.tournament_id,
-            AVG(d.runs) AS average
-        FROM deliveries d
-        JOIN overs o ON d.over_id = o.id
-        JOIN innings i ON o.inning_id = i.id
+            AVG(i.total_runs) / ga.global_average AS tournament_factor
+        FROM innings i
+        CROSS JOIN global_average ga
         JOIN matches m ON i.match_id = m.id
         JOIN tournament_editions te ON m.tournament_id = te.id
-        WHERE te.tournament_id = 1
-        GROUP BY m.tournament_id
-    )
+        GROUP BY m.tournament_id, ga.global_average 
+    ), ground_averages AS (
+        SELECT 
+            m.ground_id, 
+            AVG(i.total_runs) / (ga.global_average) AS ground_factor
+        FROM innings i
+        JOIN matches m ON i.match_id = m.id
+        CROSS JOIN global_average ga
+        JOIN tournament_averages ta ON m.tournament_id = ta.tournament_id
+        GROUP BY ga.global_average, m.ground_id, ta.tournament_factor)
     SELECT 
-        (101 - d.delivery_count - 5*(o.over)) AS balls_left,
+        (120 - d.delivery_count - 6*(o.over)) AS balls_left,
         d.wickets AS wickets_so_far,
         d.total AS total_so_far,
-        ta.average AS tournament_average,
+        ta.tournament_factor AS tournament_factor,
+        ga.ground_factor AS ground_factor,
         i.total_runs AS total,
         m.tournament_id AS tournament_id
     FROM deliveries d 
@@ -37,6 +48,7 @@ df = pd.read_sql("""
     JOIN innings i ON o.inning_id = i.id 
     JOIN matches m ON i.match_id = m.id 
     JOIN tournament_averages ta ON m.tournament_id = ta.tournament_id
+    JOIN ground_averages ga ON m.ground_id = ga.ground_id
     WHERE m.result_type != 'NO_RESULT'
     AND i.inning_number = 1;
 
@@ -44,15 +56,60 @@ df = pd.read_sql("""
 
 print(df.head(200))
 
+wf = pd.read_sql("""
+    WITH global_average AS (
+        SELECT AVG(i.total_runs) AS global_average
+        FROM innings i
+    ), tournament_averages AS (
+        SELECT
+            m.tournament_id,
+            AVG(i.total_runs) / ga.global_average AS tournament_factor
+        FROM innings i
+        CROSS JOIN global_average ga
+        JOIN matches m ON i.match_id = m.id
+        JOIN tournament_editions te ON m.tournament_id = te.id
+        GROUP BY m.tournament_id, ga.global_average
+    ), ground_averages AS (
+        SELECT 
+            m.ground_id, 
+            AVG(i.total_runs) / (ga.global_average * ta.tournament_factor) AS ground_factor
+        FROM innings i
+        JOIN matches m ON i.match_id = m.id
+        CROSS JOIN global_average ga
+        JOIN tournament_averages ta ON m.tournament_id = ta.tournament_id
+        GROUP BY ga.global_average, m.ground_id, ta.tournament_factor)
+    SELECT 
+        (120 - d.delivery_count - 6*(o.over)) AS balls_left,
+        d.wickets AS wickets_so_far,
+        d.total AS total_so_far,
+        ta.tournament_factor AS tournament_factor,
+        ga.ground_factor AS ground_factor,
+        i.total_runs AS total,
+        m.tournament_id AS tournament_id
+    FROM deliveries d LEFT JOIN wickets w ON d.wicket_id = w.id
+    JOIN batting_performances bp1 ON d.batting_performance_id = bp1.id
+    JOIN batting_performances bp2 ON d.non_striker_batting_performance_id = bp2.id
+    JOIN overs o ON d.over_id = o.id
+    JOIN innings i ON o.inning_id = i.id
+    JOIN matches m ON i.match_id = m.id
+    JOIN tournament_averages ta ON m.tournament_id = ta.tournament_id
+    JOIN ground_averages ga ON m.ground_id = ga.ground_id
+    WHERE m.result_type != 'NO_RESULT'
+    AND i.inning_number = 1;
+""", engine)
+
+df["environment_factor"] = (df["tournament_factor"] * df["ground_factor"])
+wf["environment_factor"] = (wf["tournament_factor"] * wf["ground_factor"])
+
 # Split data into training and testing
-train_df = df[df["tournament_id"].isin([1, 2, 3, 4, 5, 6])]
-test_df = df[df["tournament_id"] == 6]
+train_df = df[df["tournament_id"] != 0]
+test_df = df[df["tournament_id"] == 19]
 
 features = [
     "balls_left",
     "wickets_so_far",
     "total_so_far",
-    "tournament_average"
+    "environment_factor"
 ]
 
 X_train = train_df[features]
@@ -70,41 +127,48 @@ model = XGBRegressor(
 
 # Train
 model.fit(X_train, y_train)
-
 predictions = model.predict(X_test)
 
-importance = pd.Series(
-    model.feature_importances_,
-    index=X_train.columns
-).sort_values(ascending=False)
 
-print(importance)
+# Normal prediction
+wf["predicted_total"] = model.predict(wf[features])
+mae = mean_absolute_error(y_test, predictions)
+rmse = np.sqrt(mean_squared_error(y_test, predictions))
 
-print("MAE:", mean_absolute_error(y_test, predictions))
-print("RMSE:", mean_squared_error(y_test, predictions) ** 0.5)
+print(f"MAE: {round(mae, 3)}")
+print(f"RMSE: {round(rmse, 3)}")
 
-balls_left_values = [80, 60, 40, 20, 10, 5]
+# Prediction assuming one additional wicket
+X_after_wicket = wf[features].copy()
+X_after_wicket["wickets_so_far"] += 1
 
-rows = []
+wf["predicted_total_after_wicket"] = model.predict(X_after_wicket)
 
-for balls_left in balls_left_values:
-    for wickets in range(10):
-        rows.append({
-            "balls_left": balls_left,
-            "wickets_so_far": wickets,
-            "tournament_average": 1.45
-        })
+# Wicket number after dismissal
+wf["wickets_plus_one"] = wf["wickets_so_far"] + 1
 
-test_df = pd.DataFrame(rows)
+wf.loc[
+    wf["wickets_plus_one"] == 10,
+    "predicted_total_after_wicket"
+] = wf.loc[
+    wf["wickets_plus_one"] == 10,
+    "total_so_far"
+]
 
-# Predict with your trained model
-test_df["predicted_total"] = model.predict(test_df)
-
-# Make it easier to inspect
-prediction_table = test_df.pivot(
-    index="wickets_so_far",
-    columns="balls_left",
-    values="predicted_total"
+# Calculate wicket value
+wf["wicket_value"] = (
+    wf["predicted_total"] - wf["predicted_total_after_wicket"]
 )
 
-print(prediction_table.round(1))
+wf["adjusted_wicket_value"] = (wf["wicket_value"] / wf["environment_factor"])
+
+# Calculate over (0-19)
+wf["over"] = 20 - (wf["balls_left"] // 6)
+
+wicket_value_matrix = wf.pivot_table(
+    columns="over",
+    values="adjusted_wicket_value",
+    aggfunc="mean"
+).round(2)
+
+print(wicket_value_matrix)

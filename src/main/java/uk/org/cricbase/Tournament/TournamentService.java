@@ -329,11 +329,11 @@ public class TournamentService {
     public void addMatchesToExistingTournaments() {
 		List<Tournament> tournaments = this.tournamentMapper.findAllTournaments();
 		this.activeTournaments.addAll(tournaments);		
-		this.matchService.addNewMatchFolder("src/main/resources/test", this);
+		this.matchService.addNewMatchFolder("src/main/resources/ipl", this);
 		this.activeTournaments.removeAll(tournaments);
 
-		addAliasesToExistingTournamentEditions();
-		addAdditionalGames();
+		//addAliasesToExistingTournamentEditions();
+		//addAdditionalGames();
 		
 		for(Tournament tournament: tournaments) {
 			this.updateTournamentEditionsInTournament(tournament);
